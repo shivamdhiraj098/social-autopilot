@@ -1,0 +1,31 @@
+[
+  {
+    "timestamp": "2026-11-26T10:44:06.691Z",
+    "dryRun": false,
+    "trend": {
+      "title": "Brands turn to handmade craft, handfuls of creators for holiday season",
+      "url": "https://www.marketingdive.com/news/brands-turn-to-handmade-craft-handfuls-of-creators-for-holiday-season/875335/",
+      "source": "marketingdive.com",
+      "angle": "Consumer fatigue from synthetic AI-generated content is driving top global brands back to authentic human craft and real creator collaborations."
+    },
+    "content": {
+      "linkedinPost": "Consumers are hitting a wall with synthetic AI fatigue.\n\nThat is why major brands like Coca-Cola, Walmart, and Levi's are pivoting hard for the holidays. Instead of rushing fully automated campaigns out the door, they are leaning into genuine handmade craft and a diverse roster of real creators.\n\nAI is incredible for speed and execution, but taste and emotional resonance still require a human pulse.\n\nWhen everything in the feed looks generated, the brand feeling tangible wins.\n\nHow is your team balancing AI efficiency with human authenticity this quarter?",
+      "xPost": "AI fatigue is real. Brands like Coca-Cola and Walmart are ditching fully automated holiday ads for handmade craft and real creators. Speed matters, but taste wins. Use AI to build the workflow, not to strip the soul out of your creative.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "fallback",
+        "intentUrl": "https://x.com/intent/tweet?text=AI%20fatigue%20is%20real.%20Brands%20like%20Coca-Cola%20and%20Walmart%20are%20ditching%20fully%20automated%20holiday%20ads%20for%20handmade%20craft%20and%20real%20creators.%20Speed%20matters%2C%20but%20taste%20wins.%20Use%20AI%20to%20build%20the%20workflow%2C%20not%20to%20strip%20the%20soul%20out%20of%20your%20creative.",
+        "message": "X API credentials not configured — saved 1-click pre-filled X publish link instead."
+      }
+    }
+  }
+]

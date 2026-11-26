@@ -1,0 +1,28 @@
+{
+  "name": "social-autopilot",
+  "version": "1.0.0",
+  "description": "Free automated trend-to-LinkedIn & X marketing content workflow powered by Google Gemini Free Tier",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dry-run": "tsx src/index.ts --dry-run",
+    "post": "tsx src/index.ts",
+    "studio": "tsx src/studio.ts",
+    "auth:linkedin": "tsx src/auth-linkedin.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test src/tests/core.test.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^1.30.0",
+    "dotenv": "^16.4.7",
+    "twitter-api-v2": "^1.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
