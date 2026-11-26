@@ -1,7 +1,26 @@
 import { GoogleGenAI, Type } from '@google/genai';
 import type { GeneratedContent, PersonaProfile, TrendItem } from './types.js';
 
-const FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+export const FALLBACK_MODELS = [
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+];
+
+const RETRYABLE_ERROR_RE =
+  /\b(429|500|502|503|504)\b|UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|overloaded|ETIMEDOUT|ECONNRESET|fetch failed/i;
+const MAX_ATTEMPTS_PER_MODEL = 2;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export function stripJsonCodeFences(raw: string): string {
+  const trimmed = raw.trim();
+  const fenced = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  return fenced ? fenced[1].trim() : trimmed;
+}
 
 export function enforceXLength(text: string, maxChars = 280): string {
   const cleaned = text.replace(/\r\n/g, '\n').trim();
@@ -71,12 +90,21 @@ interface RawGeminiOutput {
   xPost: string;
 }
 
+function sanitizeErrorMessage(err: unknown, secret?: string): string {
+  let msg = err instanceof Error ? err.message : String(err);
+  if (secret && secret.length >= 6) {
+    msg = msg.split(secret).join('[REDACTED]');
+  }
+  return msg.slice(0, 400);
+}
+
 export async function generateSocialContent(
   persona: PersonaProfile,
   trends: TrendItem[],
   apiKey = process.env.GEMINI_API_KEY
 ): Promise<GeneratedContent> {
-  if (!apiKey || !apiKey.trim()) {
+  const trimmedKey = apiKey?.trim();
+  if (!trimmedKey) {
     throw new Error(
       'Missing GEMINI_API_KEY. Get a free API key at https://aistudio.google.com/apikey and add it to social-autopilot/.env (or GitHub Secrets).'
     );
@@ -94,78 +122,87 @@ export async function generateSocialContent(
     new Set([preferred, ...FALLBACK_MODELS].filter((m): m is string => Boolean(m)))
   );
 
-  const ai = new GoogleGenAI({ apiKey: apiKey.trim() });
-  let lastError: unknown = null;
+  const ai = new GoogleGenAI({ apiKey: trimmedKey });
+  let lastErrorMsg = 'Unknown error';
 
   for (const model of modelsToTry) {
-    try {
-      const response = await ai.models.generateContent({
-        model,
-        contents: prompt,
-        config: {
-          temperature: 0.8,
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              selectedTrendIndex: {
-                type: Type.INTEGER,
-                description: `1-based index of the chosen trend between 1 and ${candidates.length}.`,
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS_PER_MODEL; attempt++) {
+      try {
+        const response = await ai.models.generateContent({
+          model,
+          contents: prompt,
+          config: {
+            temperature: 0.8,
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                selectedTrendIndex: {
+                  type: Type.INTEGER,
+                  description: `1-based index of the chosen trend between 1 and ${candidates.length}.`,
+                },
+                angle: {
+                  type: Type.STRING,
+                  description: 'One-sentence explanation of the unique angle chosen for this persona.',
+                },
+                linkedinPost: {
+                  type: Type.STRING,
+                  description: `Ready-to-publish LinkedIn post, max ${persona.config.linkedinMaxChars} characters.`,
+                },
+                xPost: {
+                  type: Type.STRING,
+                  description: `Ready-to-publish X/Twitter post, strictly <= ${persona.config.xMaxChars} characters.`,
+                },
               },
-              angle: {
-                type: Type.STRING,
-                description: 'One-sentence explanation of the unique angle chosen for this persona.',
-              },
-              linkedinPost: {
-                type: Type.STRING,
-                description: `Ready-to-publish LinkedIn post, max ${persona.config.linkedinMaxChars} characters.`,
-              },
-              xPost: {
-                type: Type.STRING,
-                description: `Ready-to-publish X/Twitter post, strictly <= ${persona.config.xMaxChars} characters.`,
-              },
+              required: ['selectedTrendIndex', 'angle', 'linkedinPost', 'xPost'],
             },
-            required: ['selectedTrendIndex', 'angle', 'linkedinPost', 'xPost'],
           },
-        },
-      });
+        });
 
-      const rawText = response.text?.trim();
-      if (!rawText) {
-        throw new Error(`Empty response from ${model}`);
+        const rawText = response.text ? stripJsonCodeFences(response.text) : '';
+        if (!rawText) {
+          throw new Error(`Empty response from ${model}`);
+        }
+
+        const parsed = JSON.parse(rawText) as RawGeminiOutput;
+        const idx = Math.max(
+          0,
+          Math.min(candidates.length - 1, (Number(parsed.selectedTrendIndex) || 1) - 1)
+        );
+        const chosen = candidates[idx];
+
+        const linkedinPost = (parsed.linkedinPost || '').replace(/\r\n/g, '\n').trim();
+        const xPost = enforceXLength(parsed.xPost || '', persona.config.xMaxChars);
+
+        if (!linkedinPost || !xPost) {
+          throw new Error(`Model ${model} returned empty post content.`);
+        }
+
+        return {
+          selectedTrendTitle: chosen.title,
+          selectedTrendUrl: chosen.url,
+          selectedTrendSource: chosen.source,
+          angle: (parsed.angle || '').trim(),
+          linkedinPost,
+          xPost,
+          modelUsed: model,
+        };
+      } catch (err) {
+        lastErrorMsg = sanitizeErrorMessage(err, trimmedKey);
+        const isRetryable = RETRYABLE_ERROR_RE.test(lastErrorMsg);
+        if (isRetryable && attempt < MAX_ATTEMPTS_PER_MODEL) {
+          const delayMs = 2000 * attempt;
+          console.warn(
+            `[Gemini] Model "${model}" attempt ${attempt}/${MAX_ATTEMPTS_PER_MODEL} failed (transient error). Retrying in ${delayMs / 1000}s...`
+          );
+          await sleep(delayMs);
+          continue;
+        }
+        console.warn(`[Gemini] Model "${model}" failed (${lastErrorMsg}). Trying fallback if available...`);
+        break;
       }
-
-      const parsed = JSON.parse(rawText) as RawGeminiOutput;
-      const idx = Math.max(
-        0,
-        Math.min(candidates.length - 1, (Number(parsed.selectedTrendIndex) || 1) - 1)
-      );
-      const chosen = candidates[idx];
-
-      const linkedinPost = (parsed.linkedinPost || '').replace(/\r\n/g, '\n').trim();
-      const xPost = enforceXLength(parsed.xPost || '', persona.config.xMaxChars);
-
-      if (!linkedinPost || !xPost) {
-        throw new Error(`Model ${model} returned empty post content.`);
-      }
-
-      return {
-        selectedTrendTitle: chosen.title,
-        selectedTrendUrl: chosen.url,
-        selectedTrendSource: chosen.source,
-        angle: (parsed.angle || '').trim(),
-        linkedinPost,
-        xPost,
-        modelUsed: model,
-      };
-    } catch (err) {
-      lastError = err;
-      const msg = err instanceof Error ? err.message : String(err);
-      console.warn(`[Gemini] Model "${model}" failed (${msg}). Trying fallback if available...`);
     }
   }
 
-  throw new Error(
-    `All Gemini models failed. Last error: ${lastError instanceof Error ? lastError.message : String(lastError)}`
-  );
+  throw new Error(`All Gemini models failed. Last error: ${lastErrorMsg}`);
 }

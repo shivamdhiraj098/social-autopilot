@@ -1,5 +1,7 @@
 import type { PlatformPublishResult } from '../types.js';
 
+const REQUEST_TIMEOUT_MS = 15_000;
+
 export interface LinkedInPostPayload {
   author: string;
   commentary: string;
@@ -11,6 +13,14 @@ export interface LinkedInPostPayload {
   };
   lifecycleState: 'PUBLISHED';
   isReshareDisabledByAuthor: boolean;
+}
+
+export interface MakeWebhookPayload {
+  text: string;
+  trendTitle: string;
+  trendUrl: string;
+  source: 'social-autopilot';
+  timestamp: string;
 }
 
 export function buildLinkedInPostPayload(
@@ -32,6 +42,19 @@ export function buildLinkedInPostPayload(
     },
     lifecycleState: 'PUBLISHED',
     isReshareDisabledByAuthor: false,
+  };
+}
+
+export function buildMakeWebhookPayload(
+  text: string,
+  options: { trendTitle?: string; trendUrl?: string } = {}
+): MakeWebhookPayload {
+  return {
+    text: text.trim(),
+    trendTitle: options.trendTitle ?? '',
+    trendUrl: options.trendUrl ?? '',
+    source: 'social-autopilot',
+    timestamp: new Date().toISOString(),
   };
 }
 
@@ -58,6 +81,21 @@ export function checkLinkedInTokenExpiry(expiresAtIso?: string): {
     };
   }
   return { expired: false };
+}
+
+function redactSecret(message: string, secret?: string): string {
+  if (!secret || secret.length < 6) return message;
+  return message.split(secret).join('[REDACTED]');
+}
+
+async function fetchWithTimeout(url: string, init: RequestInit): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function publishToLinkedIn(
@@ -88,25 +126,38 @@ export async function publishToLinkedIn(
 
   // Option 2: Make.com (or any webhook) — zero LinkedIn Developer App or Company Page required
   if (webhookUrl) {
+    let parsedUrl: URL;
     try {
-      const res = await fetch(webhookUrl, {
+      parsedUrl = new URL(webhookUrl);
+      if (parsedUrl.protocol !== 'https:' && parsedUrl.protocol !== 'http:') {
+        throw new Error('Unsupported protocol');
+      }
+    } catch {
+      return {
+        platform: 'linkedin',
+        status: 'failed',
+        message: 'Invalid LINKEDIN_WEBHOOK_URL format — expected a valid http(s):// webhook URL.',
+      };
+    }
+
+    try {
+      const payload = buildMakeWebhookPayload(text, options);
+      const res = await fetchWithTimeout(parsedUrl.toString(), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          text: text.trim(),
-          trendTitle: options.trendTitle ?? '',
-          trendUrl: options.trendUrl ?? '',
-          source: 'social-autopilot',
-          timestamp: new Date().toISOString(),
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (!res.ok) {
-        const errBody = await res.text();
+        const errBody = redactSecret(await res.text(), webhookUrl);
+        const hint =
+          res.status === 410
+            ? ' (Make.com scenario appears to be turned OFF — flip Scheduling to ON in Make.com.)'
+            : '';
         return {
           platform: 'linkedin',
           status: 'failed',
-          message: `Make.com Webhook error HTTP ${res.status}: ${errBody.slice(0, 300)}`,
+          message: `Make.com Webhook error HTTP ${res.status}: ${errBody.slice(0, 300)}${hint}`,
         };
       }
 
@@ -117,10 +168,11 @@ export async function publishToLinkedIn(
         message: 'Sent to Make.com Webhook -> published to LinkedIn.',
       };
     } catch (err) {
+      const safeErr = redactSecret(err instanceof Error ? err.message : String(err), webhookUrl);
       return {
         platform: 'linkedin',
         status: 'failed',
-        message: `Make.com Webhook network error: ${err instanceof Error ? err.message : String(err)}`,
+        message: `Make.com Webhook network error: ${safeErr}`,
       };
     }
   }
@@ -134,7 +186,7 @@ export async function publishToLinkedIn(
       platform: 'linkedin',
       status: 'skipped',
       message:
-        'Missing LINKEDIN_ACCESS_TOKEN or LINKEDIN_PERSON_URN. Run `npm run auth:linkedin` to connect your free LinkedIn Developer app.',
+        'Missing LINKEDIN_WEBHOOK_URL (or LINKEDIN_ACCESS_TOKEN + LINKEDIN_PERSON_URN). Configure LINKEDIN_WEBHOOK_URL in .env or GitHub Secrets.',
       warning: expiryCheck.warning,
     };
   }
@@ -142,7 +194,7 @@ export async function publishToLinkedIn(
   const payload = buildLinkedInPostPayload(personUrn, text);
 
   try {
-    const res = await fetch('https://api.linkedin.com/rest/posts', {
+    const res = await fetchWithTimeout('https://api.linkedin.com/rest/posts', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -164,7 +216,7 @@ export async function publishToLinkedIn(
     }
 
     if (!res.ok) {
-      const errBody = await res.text();
+      const errBody = redactSecret(await res.text(), accessToken);
       return {
         platform: 'linkedin',
         status: 'failed',
@@ -187,10 +239,11 @@ export async function publishToLinkedIn(
       warning: expiryCheck.warning,
     };
   } catch (err) {
+    const safeErr = redactSecret(err instanceof Error ? err.message : String(err), accessToken);
     return {
       platform: 'linkedin',
       status: 'failed',
-      message: `LinkedIn network error: ${err instanceof Error ? err.message : String(err)}`,
+      message: `LinkedIn network error: ${safeErr}`,
       warning: expiryCheck.warning,
     };
   }

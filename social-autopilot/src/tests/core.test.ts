@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import test from 'node:test';
-import { buildGenerationPrompt, enforceXLength } from '../generator.js';
+import { buildGenerationPrompt, enforceXLength, stripJsonCodeFences } from '../generator.js';
 import { filterUnseenTrends } from '../history.js';
 import { parsePersonaMarkdown, serializePersonaMarkdown } from '../persona.js';
-import { buildLinkedInPostPayload, checkLinkedInTokenExpiry } from '../publishers/linkedin.js';
+import { parseEnvBool } from '../pipeline.js';
+import {
+  buildLinkedInPostPayload,
+  buildMakeWebhookPayload,
+  checkLinkedInTokenExpiry,
+  publishToLinkedIn,
+} from '../publishers/linkedin.js';
 import { buildXIntentUrl } from '../publishers/x.js';
 import { parseRssOrAtomFeed } from '../trends.js';
 import type { RunHistoryEntry, TrendItem } from '../types.js';
@@ -78,7 +85,7 @@ test('parseRssOrAtomFeed parses Google Trends RSS and Atom feeds cleanly', () =>
   assert.equal(atomItems[0].summary, 'Generate social ad variations in seconds.');
 });
 
-test('filterUnseenTrends excludes recent published topics but ignores dry runs', () => {
+test('filterUnseenTrends excludes published topics but ignores dry runs and failed runs', () => {
   const trends: TrendItem[] = [
     {
       id: '1',
@@ -96,6 +103,14 @@ test('filterUnseenTrends excludes recent published topics but ignores dry runs',
       sourceType: 'rss',
       summary: 'Launch',
     },
+    {
+      id: '3',
+      title: 'Zepto Billboard Campaign',
+      url: 'https://inc42.com/zepto-billboard',
+      source: 'inc42.com',
+      sourceType: 'rss',
+      summary: 'Failed previous run',
+    },
   ];
 
   const history: RunHistoryEntry[] = [
@@ -108,10 +123,10 @@ test('filterUnseenTrends excludes recent published topics but ignores dry runs',
         source: 'inc42.com',
         angle: 'Timing',
       },
-      content: { linkedinPost: 'a', xPost: 'b', modelUsed: 'gemini-2.5-flash' },
+      content: { linkedinPost: 'a', xPost: 'b', modelUsed: 'gemini-3.8-flash' },
       publish: {
         linkedin: { platform: 'linkedin', status: 'published', message: 'ok' },
-        x: { platform: 'x', status: 'published', message: 'ok' },
+        x: { platform: 'x', status: 'skipped', message: 'skipped' },
       },
     },
     {
@@ -123,32 +138,69 @@ test('filterUnseenTrends excludes recent published topics but ignores dry runs',
         source: 'producthunt.com',
         angle: 'Speed',
       },
-      content: { linkedinPost: 'a', xPost: 'b', modelUsed: 'gemini-2.5-flash' },
+      content: { linkedinPost: 'a', xPost: 'b', modelUsed: 'gemini-3.8-flash' },
       publish: {
         linkedin: { platform: 'linkedin', status: 'dry-run', message: 'ok' },
-        x: { platform: 'x', status: 'dry-run', message: 'ok' },
+        x: { platform: 'x', status: 'skipped', message: 'skipped' },
+      },
+    },
+    {
+      timestamp: new Date().toISOString(),
+      dryRun: false,
+      trend: {
+        title: 'Zepto Billboard Campaign',
+        url: 'https://inc42.com/zepto-billboard',
+        source: 'inc42.com',
+        angle: 'OOH',
+      },
+      content: { linkedinPost: 'a', xPost: 'b', modelUsed: 'gemini-3.8-flash' },
+      publish: {
+        linkedin: { platform: 'linkedin', status: 'failed', message: 'HTTP 410' },
+        x: { platform: 'x', status: 'skipped', message: 'skipped' },
       },
     },
   ];
 
   const unseen = filterUnseenTrends(trends, history);
-  assert.equal(unseen.length, 1);
-  assert.equal(unseen[0].title, 'New AI Video Editor for Reels');
+  assert.equal(unseen.length, 2);
+  assert.deepEqual(
+    unseen.map((t) => t.title),
+    ['New AI Video Editor for Reels', 'Zepto Billboard Campaign']
+  );
 });
 
-test('enforceXLength keeps posts strictly <= 280 chars cleanly', () => {
+test('enforceXLength, stripJsonCodeFences, and parseEnvBool behave deterministically', () => {
   const longText =
     'Indian D2C brands are winning social media right now because they treat cultural moments like a 24-hour sprint instead of a 3-month agency retainer. Pair that speed with Gen AI creative testing and a 3-person team can out-market legacy giants effortlessly. #Marketing #GenAI #IndiaStartups #SocialMediaStrategy';
   const trimmed = enforceXLength(longText, 280);
   assert.ok(trimmed.length <= 280, `Expected <= 280, got ${trimmed.length}`);
   assert.ok(!trimmed.includes('#SocialMediaStrategy'));
+
+  assert.equal(stripJsonCodeFences('```json\n{"a":1}\n```'), '{"a":1}');
+  assert.equal(stripJsonCodeFences('{"a":1}'), '{"a":1}');
+
+  assert.equal(parseEnvBool('true'), true);
+  assert.equal(parseEnvBool(' TRUE '), true);
+  assert.equal(parseEnvBool('1'), true);
+  assert.equal(parseEnvBool('false'), false);
+  assert.equal(parseEnvBool(''), false);
+  assert.equal(parseEnvBool(undefined, false), false);
+  assert.equal(parseEnvBool(undefined, true), true);
 });
 
-test('LinkedIn payload builder, token expiry check, prompt builder, and X intent URL', () => {
+test('LinkedIn payload builders, token expiry check, prompt builder, and X intent URL', () => {
   const payload = buildLinkedInPostPayload('abc123', 'Hello LinkedIn!');
   assert.equal(payload.author, 'urn:li:person:abc123');
   assert.equal(payload.visibility, 'PUBLIC');
   assert.equal(payload.lifecycleState, 'PUBLISHED');
+
+  const hookPayload = buildMakeWebhookPayload('  Post body  ', {
+    trendTitle: 'Campaign X',
+    trendUrl: 'https://example.com/x',
+  });
+  assert.equal(hookPayload.text, 'Post body');
+  assert.equal(hookPayload.trendTitle, 'Campaign X');
+  assert.equal(hookPayload.source, 'social-autopilot');
 
   const soon = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString();
   const soonCheck = checkLinkedInTokenExpiry(soon);
@@ -175,4 +227,72 @@ test('LinkedIn payload builder, token expiry check, prompt builder, and X intent
   ]);
   assert.match(prompt, /Primary Region: IN/);
   assert.match(prompt, /\[1\] Source: inc42\.com/);
+});
+
+test('publishToLinkedIn verifies Make.com webhook delivery, dry-run safety, error handling, and secret redaction', async () => {
+  const prevWebhook = process.env.LINKEDIN_WEBHOOK_URL;
+  const receivedBodies: unknown[] = [];
+  let nextStatus = 200;
+  let nextResponseBody = 'Accepted';
+
+  const mockServer = http.createServer((req, res) => {
+    const chunks: Buffer[] = [];
+    req.on('data', (c) => chunks.push(Buffer.isBuffer(c) ? c : Buffer.from(c)));
+    req.on('end', () => {
+      const raw = Buffer.concat(chunks).toString('utf-8');
+      receivedBodies.push(JSON.parse(raw));
+      res.writeHead(nextStatus, { 'Content-Type': 'text/plain' });
+      res.end(nextResponseBody);
+    });
+  });
+
+  await new Promise<void>((resolve) => mockServer.listen(0, '127.0.0.1', resolve));
+  const addr = mockServer.address();
+  assert.ok(addr && typeof addr === 'object');
+  const mockUrl = `http://127.0.0.1:${addr.port}/secret-hook-token-12345`;
+
+  try {
+    process.env.LINKEDIN_WEBHOOK_URL = mockUrl;
+
+    // 1. dryRun=true must NOT call the webhook at all
+    const dryRes = await publishToLinkedIn('Dry run post text', { dryRun: true });
+    assert.equal(dryRes.status, 'dry-run');
+    assert.equal(receivedBodies.length, 0);
+
+    // 2. Live webhook POST sends structured JSON and reports published on 200
+    const liveRes = await publishToLinkedIn('Live mock post text', {
+      dryRun: false,
+      trendTitle: 'Mock Indian Campaign',
+      trendUrl: 'https://example.com/campaign',
+    });
+    assert.equal(liveRes.status, 'published');
+    assert.equal(receivedBodies.length, 1);
+    const body = receivedBodies[0] as Record<string, string>;
+    assert.equal(body.text, 'Live mock post text');
+    assert.equal(body.trendTitle, 'Mock Indian Campaign');
+    assert.equal(body.trendUrl, 'https://example.com/campaign');
+    assert.equal(body.source, 'social-autopilot');
+
+    // 3. HTTP 410 returns actionable Make.com hint and redacts any echoed secret URL
+    nextStatus = 410;
+    nextResponseBody = `There is no scenario listening for ${mockUrl}`;
+    const errRes = await publishToLinkedIn('Should fail cleanly', { dryRun: false });
+    assert.equal(errRes.status, 'failed');
+    assert.match(errRes.message, /HTTP 410/);
+    assert.match(errRes.message, /Scheduling to ON/i);
+    assert.ok(!errRes.message.includes('secret-hook-token-12345'), 'Webhook URL must be redacted');
+
+    // 4. Invalid webhook URL fails cleanly without throwing
+    process.env.LINKEDIN_WEBHOOK_URL = 'not-a-valid-url';
+    const invalidRes = await publishToLinkedIn('Invalid URL test', { dryRun: false });
+    assert.equal(invalidRes.status, 'failed');
+    assert.match(invalidRes.message, /Invalid LINKEDIN_WEBHOOK_URL/);
+  } finally {
+    if (prevWebhook === undefined) {
+      delete process.env.LINKEDIN_WEBHOOK_URL;
+    } else {
+      process.env.LINKEDIN_WEBHOOK_URL = prevWebhook;
+    }
+    await new Promise<void>((resolve) => mockServer.close(() => resolve()));
+  }
 });

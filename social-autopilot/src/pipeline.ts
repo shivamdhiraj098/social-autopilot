@@ -7,6 +7,16 @@ import { publishToX } from './publishers/x.js';
 import { fetchAllTrends } from './trends.js';
 import type { PipelineOptions, PipelineResult, RunHistoryEntry } from './types.js';
 
+export function parseEnvBool(value: string | undefined, defaultValue = false): boolean {
+  if (value === undefined) return defaultValue;
+  const normalized = value.trim().toLowerCase();
+  if (normalized === 'true' || normalized === '1' || normalized === 'yes') return true;
+  if (normalized === 'false' || normalized === '0' || normalized === 'no' || normalized === '') {
+    return false;
+  }
+  return defaultValue;
+}
+
 async function writeGitHubSummary(result: PipelineResult): Promise<void> {
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (!summaryPath) return;
@@ -18,7 +28,7 @@ async function writeGitHubSummary(result: PipelineResult): Promise<void> {
     `- **Angle:** ${result.generated.angle}`,
     `- **Model Used:** \`${result.generated.modelUsed}\``,
     `- **LinkedIn:** \`${result.linkedin.status}\` — ${result.linkedin.postUrl ? `[View Post](${result.linkedin.postUrl})` : result.linkedin.message}`,
-    `- **X (Twitter):** \`${result.x.status}\` — ${result.x.postUrl ? `[View Post](${result.x.postUrl})` : result.x.intentUrl ? `[1-Click Publish on X](${result.x.intentUrl})` : result.x.message}`,
+    `- **X (Twitter):** \`${result.x.status}\` — ${result.x.postUrl ? `[View Post](${result.x.postUrl})` : result.x.intentUrl && result.x.status !== 'skipped' ? `[1-Click Publish on X](${result.x.intentUrl})` : result.x.message}`,
     '',
   ];
 
@@ -46,10 +56,25 @@ async function writeGitHubSummary(result: PipelineResult): Promise<void> {
 }
 
 export async function runPipeline(options: PipelineOptions = {}): Promise<PipelineResult> {
-  const dryRun = options.dryRun ?? process.env.DRY_RUN === 'true';
-  const skipX = options.skipX ?? process.env.ENABLE_X !== 'true';
+  const dryRun = options.dryRun ?? parseEnvBool(process.env.DRY_RUN, false);
+  const skipLinkedIn = options.skipLinkedIn ?? false;
+  const skipX = options.skipX ?? !parseEnvBool(process.env.ENABLE_X, false);
 
-  console.log(`\n[1/5] Loading persona.md...`);
+  // Secret-safe preflight check (never logs actual keys or webhook URLs)
+  const hasGeminiKey = Boolean(process.env.GEMINI_API_KEY?.trim());
+  const hasWebhook = Boolean(process.env.LINKEDIN_WEBHOOK_URL?.trim());
+  const hasLinkedInToken = Boolean(
+    process.env.LINKEDIN_ACCESS_TOKEN?.trim() && process.env.LINKEDIN_PERSON_URN?.trim()
+  );
+  console.log(`\n[0/5] Preflight config:`);
+  console.log(`      Mode: ${dryRun ? 'DRY RUN (no publishing)' : 'LIVE'}`);
+  console.log(`      GEMINI_API_KEY: ${hasGeminiKey ? 'configured' : 'MISSING'}`);
+  console.log(
+    `      LinkedIn target: ${skipLinkedIn ? 'skipped' : hasWebhook ? 'Make.com Webhook (configured)' : hasLinkedInToken ? 'Direct LinkedIn API (configured)' : 'MISSING'}`
+  );
+  console.log(`      X (Twitter): ${skipX ? 'disabled (LinkedIn-only mode)' : 'enabled'}`);
+
+  console.log(`[1/5] Loading persona.md...`);
   const persona = await loadPersona();
   console.log(`      Persona: ${persona.config.name} | Region: ${persona.config.geo}`);
 
@@ -82,7 +107,7 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
   const [linkedin, x] = await Promise.all([
     publishToLinkedIn(generated.linkedinPost, {
       dryRun,
-      skip: options.skipLinkedIn,
+      skip: skipLinkedIn,
       trendTitle: generated.selectedTrendTitle,
       trendUrl: generated.selectedTrendUrl,
     }),
@@ -114,12 +139,17 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
     publish: { linkedin, x },
   };
 
-  const shouldPersist = options.persistHistory ?? !dryRun;
+  const didPublish = linkedin.status === 'published' || x.status === 'published';
+  const shouldPersist = options.persistHistory ?? (!dryRun && didPublish);
   if (shouldPersist) {
     console.log(`[5/5] Saving run to data/history.json...`);
     await appendHistory(historyEntry);
-  } else {
+  } else if (dryRun) {
     console.log(`[5/5] Dry run complete (data/history.json unchanged).`);
+  } else if (options.persistHistory === false) {
+    console.log(`[5/5] History persistence disabled (data/history.json unchanged).`);
+  } else {
+    console.log(`[5/5] Nothing published — leaving data/history.json unchanged so this trend can be retried.`);
   }
 
   const result: PipelineResult = {

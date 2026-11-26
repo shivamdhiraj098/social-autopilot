@@ -18,6 +18,7 @@ permissions:
 jobs:
   autopilot:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     defaults:
       run:
         working-directory: social-autopilot
@@ -26,10 +27,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: social-autopilot/package-lock.json
 
@@ -46,14 +47,19 @@ jobs:
           LINKEDIN_TOKEN_EXPIRES_AT: ${{ secrets.LINKEDIN_TOKEN_EXPIRES_AT }}
           LINKEDIN_API_VERSION: ${{ vars.LINKEDIN_API_VERSION || '202610' }}
           ENABLE_X: ${{ vars.ENABLE_X || 'false' }}
-          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
         run: npm run post
 
       - name: Commit updated history.json
-        if: ${{ !inputs.dry_run }}
+        if: ${{ inputs.dry_run != true && github.event.inputs.dry_run != 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/history.json
-          git diff --staged --quiet || git commit -m "chore(social-autopilot): log published post history"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(social-autopilot): log published post history"
+            git pull --rebase origin "${GITHUB_REF_NAME}" || true
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "No history changes to commit."
+          fi

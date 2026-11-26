@@ -41,8 +41,11 @@ export function filterUnseenTrends(
   const recentKeys = new Set<string>();
 
   for (const entry of history) {
-    // Only deduplicate against real (non-dry-run) runs so dry runs don't burn good topics
+    // Only deduplicate against real runs where at least one platform actually published
     if (entry.dryRun) continue;
+    const publishedAnywhere =
+      entry.publish?.linkedin?.status === 'published' || entry.publish?.x?.status === 'published';
+    if (!publishedAnywhere) continue;
     const ts = Date.parse(entry.timestamp);
     if (Number.isFinite(ts) && ts < cutoffMs) continue;
     if (entry.trend.title) recentKeys.add(normalizeTrendKey(entry.trend.title));
