@@ -3,14 +3,15 @@ import type { GeneratedContent, PersonaProfile, TrendItem } from './types.js';
 
 export const FALLBACK_MODELS = [
   'gemini-3.8-flash',
-  'gemini-3.6-flash',
   'gemini-3.5-flash-lite',
+  'gemini-3.6-flash',
   'gemini-3.1-flash-lite',
 ];
 
+const MODEL_TIMEOUT_MS = 25_000;
 const RETRYABLE_ERROR_RE =
-  /\b(429|500|502|503|504)\b|UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|overloaded|ETIMEDOUT|ECONNRESET|fetch failed/i;
-const MAX_ATTEMPTS_PER_MODEL = 2;
+  /\b(429|500|502|503|504)\b|UNAVAILABLE|RESOURCE_EXHAUSTED|high demand|overloaded|ETIMEDOUT|ECONNRESET|fetch failed|TimeoutError|aborted/i;
+const MAX_ROUNDS = 2;
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -122,17 +123,23 @@ export async function generateSocialContent(
     new Set([preferred, ...FALLBACK_MODELS].filter((m): m is string => Boolean(m)))
   );
 
-  const ai = new GoogleGenAI({ apiKey: trimmedKey });
+  const ai = new GoogleGenAI({
+    apiKey: trimmedKey,
+    httpOptions: { timeout: MODEL_TIMEOUT_MS },
+  });
   let lastErrorMsg = 'Unknown error';
 
-  for (const model of modelsToTry) {
-    for (let attempt = 1; attempt <= MAX_ATTEMPTS_PER_MODEL; attempt++) {
+  for (let round = 1; round <= MAX_ROUNDS; round++) {
+    let sawRetryable = false;
+
+    for (const model of modelsToTry) {
       try {
         const response = await ai.models.generateContent({
           model,
           contents: prompt,
           config: {
             temperature: 0.8,
+            abortSignal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
             responseMimeType: 'application/json',
             responseSchema: {
               type: Type.OBJECT,
@@ -189,19 +196,18 @@ export async function generateSocialContent(
         };
       } catch (err) {
         lastErrorMsg = sanitizeErrorMessage(err, trimmedKey);
-        const isRetryable = RETRYABLE_ERROR_RE.test(lastErrorMsg);
-        if (isRetryable && attempt < MAX_ATTEMPTS_PER_MODEL) {
-          const delayMs = 2000 * attempt;
-          console.warn(
-            `[Gemini] Model "${model}" attempt ${attempt}/${MAX_ATTEMPTS_PER_MODEL} failed (transient error). Retrying in ${delayMs / 1000}s...`
-          );
-          await sleep(delayMs);
-          continue;
+        if (RETRYABLE_ERROR_RE.test(lastErrorMsg)) {
+          sawRetryable = true;
         }
-        console.warn(`[Gemini] Model "${model}" failed (${lastErrorMsg}). Trying fallback if available...`);
-        break;
+        console.warn(
+          `[Gemini] Round ${round}/${MAX_ROUNDS} model "${model}" failed (${lastErrorMsg}). Failing over immediately...`
+        );
       }
     }
+
+    if (!sawRetryable || round === MAX_ROUNDS) break;
+    console.warn(`[Gemini] All models busy in round ${round}; retrying after 3s backoff...`);
+    await sleep(3000);
   }
 
   throw new Error(`All Gemini models failed. Last error: ${lastErrorMsg}`);
