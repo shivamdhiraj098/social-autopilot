@@ -1,5 +1,34 @@
 [
   {
+    "timestamp": "2026-11-27T04:34:18.084Z",
+    "dryRun": false,
+    "trend": {
+      "title": "Case Study: How Pulse Candy blended AI storytelling with immersive experiences at Maha Kumbh",
+      "url": "https://www.socialsamosa.com/indian-social-media-case-studies/pulse-candy-ai-storytelling-immersive-experiences-maha-kumbh-8760506",
+      "source": "SocialSamosa",
+      "angle": "Pulse Candy proves that AI storytelling only works when rooted in deep cultural context and real-world experiential touchpoints."
+    },
+    "content": {
+      "linkedinPost": "Most brand activations treat AI like an expensive gimmick. Pulse Candy did the opposite at Maha Kumbh.\n\nInstead of dropping an arbitrary tech stunt into one of the world's largest cultural gatherings, they blended AI storytelling directly into physical, on-ground immersive experiences.\n\nHere is the real playbook for consumer brands experimenting with tech:\n\n1. Context precedes tools\nIf the technology doesn't elevate what the consumer is already feeling in that space, it feels like an intrusive ad. Pulse tied digital storytelling straight to the cultural essence of the event.\n\n2. Hybrid over purely digital\nThe mistake many social campaigns make is living solely in a screen feed. Pairing an on-ground physical experience with interactive AI creates memory hooks that a static digital creative never could.\n\n3. Emotional resonance beats novelty\nNobody shares a campaign just because an algorithm generated it. They share it because it struck a chord with who they are.\n\nGen AI isn't the campaign—it is the execution engine for an already compelling human story.\n\nAre you seeing brands use AI for genuine experiential connection, or is it still mostly novelty?",
+      "xPost": "Pulse Candy using AI storytelling at Maha Kumbh shows where brand marketing is heading:\n\nThe tech isn't the hero—cultural context is.\n\nIf your AI campaign doesn't connect to a real-world human moment, it's just an expensive tech demo.",
+      "modelUsed": "gemini-3.8-flash"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Pulse%20Candy%20using%20AI%20storytelling%20at%20Maha%20Kumbh%20shows%20where%20brand%20marketing%20is%20heading%3A%0A%0AThe%20tech%20isn't%20the%20hero%E2%80%94cultural%20context%20is.%0A%0AIf%20your%20AI%20campaign%20doesn't%20connect%20to%20a%20real-world%20human%20moment%2C%20it's%20just%20an%20expensive%20tech%20demo.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-11-26T10:44:06.691Z",
     "dryRun": false,
     "trend": {
