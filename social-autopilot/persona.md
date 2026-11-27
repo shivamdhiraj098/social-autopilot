@@ -1,5 +1,5 @@
 ---
-name: "Your Name"
+name: "shivam dhiraj"
 geo: "IN"
 niche: "Trending products & brands with standout marketing campaigns, social media strategy, AI tools for marketing/social media, and Gen AI (India + Global)"
 subreddits: []
