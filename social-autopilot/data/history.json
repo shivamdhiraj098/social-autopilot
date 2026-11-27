@@ -1,5 +1,34 @@
 [
   {
+    "timestamp": "2026-11-27T13:24:09.525Z",
+    "dryRun": false,
+    "trend": {
+      "title": "Geico unites brand icons in holiday ad mixing human craft, nostalgia",
+      "url": "https://www.marketingdive.com/news/geico-unites-brand-icons-in-holiday-ad-mixing-human-craft-nostalgia/875728/",
+      "source": "marketingdive.com",
+      "angle": "Analyzing how brands are pushing back against AI fatigue in holiday campaigns by prioritizing handcrafted creative and nostalgia over automated perfection."
+    },
+    "content": {
+      "linkedinPost": "Most brands are rushing to flood holiday feeds with automated, hyper-glossy AI content. \n\nThen you look at Geico's latest move: uniting classic brand icons in a holiday campaign explicitly built on human craft and nostalgia.\n\nWhy this works:\n→ AI fatigue is real. Audiences are craving tactile, human-made textures.\n→ Familiar characters lower cognitive load and drive instant recognition.\n→ Emotional resonance beats algorithmic volume every single time.\n\nGen AI is a great speed multiplier, but taste and emotional context still belong to human craft.\n\nAre you seeing more fatigue or more connection from holiday campaigns this year?",
+      "xPost": "Most brands are rushing to flood feeds with hyper-glossy AI content. Geico went the opposite way, leaning into human craft and nostalgia to fight AI fatigue. Efficiency is great, but emotional resonance wins the scroll.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Most%20brands%20are%20rushing%20to%20flood%20feeds%20with%20hyper-glossy%20AI%20content.%20Geico%20went%20the%20opposite%20way%2C%20leaning%20into%20human%20craft%20and%20nostalgia%20to%20fight%20AI%20fatigue.%20Efficiency%20is%20great%2C%20but%20emotional%20resonance%20wins%20the%20scroll.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-11-27T04:34:18.084Z",
     "dryRun": false,
     "trend": {
