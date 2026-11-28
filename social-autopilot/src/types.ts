@@ -85,4 +85,5 @@ export interface PipelineResult {
   linkedin: PlatformPublishResult;
   x: PlatformPublishResult;
   historyEntry: RunHistoryEntry;
+  skippedAlreadyPostedToday?: boolean;
 }

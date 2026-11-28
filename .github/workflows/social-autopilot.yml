@@ -2,8 +2,10 @@ name: Social Autopilot (Daily Trend-to-Social)
 
 on:
   schedule:
-    # Runs automatically every day at 04:00 UTC (09:30 AM IST)
-    - cron: '0 4 * * *'
+    # Primary daily slot at 04:17 UTC (09:47 AM IST) — off-peak minute avoids GitHub :00 cron drops
+    - cron: '17 4 * * *'
+    # Automatic catch-up backup at 05:43 UTC (11:13 AM IST) — skips cleanly if today already posted
+    - cron: '43 5 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -47,6 +49,7 @@ jobs:
           LINKEDIN_TOKEN_EXPIRES_AT: ${{ secrets.LINKEDIN_TOKEN_EXPIRES_AT }}
           LINKEDIN_API_VERSION: ${{ vars.LINKEDIN_API_VERSION || '202610' }}
           ENABLE_X: ${{ vars.ENABLE_X || 'false' }}
+          SKIP_IF_POSTED_TODAY: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
           DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
         run: npm run post
 

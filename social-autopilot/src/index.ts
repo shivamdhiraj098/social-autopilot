@@ -13,6 +13,10 @@ async function main(): Promise<void> {
 
   const result = await runPipeline({ dryRun, skipLinkedIn, skipX });
 
+  if (result.skippedAlreadyPostedToday) {
+    return;
+  }
+
   console.log('\n================ LINKEDIN POST ================');
   console.log(result.generated.linkedinPost);
   console.log(`\n(${result.generated.linkedinPost.length} chars)`);

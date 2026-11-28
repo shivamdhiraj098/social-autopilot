@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import { generateSocialContent } from './generator.js';
-import { appendHistory, filterUnseenTrends, loadHistory } from './history.js';
+import { appendHistory, filterUnseenTrends, hasPublishedToday, loadHistory } from './history.js';
 import { loadPersona } from './persona.js';
 import { publishToLinkedIn } from './publishers/linkedin.js';
 import { publishToX } from './publishers/x.js';
@@ -78,6 +78,49 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
   const persona = await loadPersona();
   console.log(`      Persona: ${persona.config.name} | Region: ${persona.config.geo}`);
 
+  const history = await loadHistory();
+  const skipIfPostedToday = parseEnvBool(process.env.SKIP_IF_POSTED_TODAY, false);
+  if (!dryRun && skipIfPostedToday && hasPublishedToday(history)) {
+    console.log(
+      `[Skip] Already published a post today (IST). Catch-up backup slot exiting cleanly with no duplicate post.`
+    );
+    const emptyContent = {
+      selectedTrendTitle: '',
+      selectedTrendUrl: '',
+      selectedTrendSource: '',
+      angle: '',
+      linkedinPost: '',
+      xPost: '',
+      modelUsed: 'skipped',
+    };
+    const skippedLi = {
+      platform: 'linkedin' as const,
+      status: 'skipped' as const,
+      message: 'Already published today (IST).',
+    };
+    const skippedX = {
+      platform: 'x' as const,
+      status: 'skipped' as const,
+      message: 'Already published today (IST).',
+    };
+    return {
+      persona,
+      fetchedCount: 0,
+      unseenCount: 0,
+      generated: emptyContent,
+      linkedin: skippedLi,
+      x: skippedX,
+      historyEntry: {
+        timestamp: new Date().toISOString(),
+        dryRun: false,
+        trend: { title: '', url: '', source: '', angle: '' },
+        content: { linkedinPost: '', xPost: '', modelUsed: 'skipped' },
+        publish: { linkedin: skippedLi, x: skippedX },
+      },
+      skippedAlreadyPostedToday: true,
+    };
+  }
+
   console.log(`[2/5] Fetching live free trends...`);
   const { trends, sourceSummary } = await fetchAllTrends(persona.config);
   for (const s of sourceSummary) {
@@ -88,7 +131,6 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
     }
   }
 
-  const history = await loadHistory();
   const unseen = filterUnseenTrends(trends, history);
   const pool = unseen.length > 0 ? unseen : trends;
   console.log(`      Total unique trends: ${trends.length} | Unseen (last 30d): ${unseen.length}`);

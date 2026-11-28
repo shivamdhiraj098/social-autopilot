@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import test from 'node:test';
 import { buildGenerationPrompt, enforceXLength, stripJsonCodeFences } from '../generator.js';
-import { filterUnseenTrends } from '../history.js';
+import { filterUnseenTrends, getIstDateKey, hasPublishedToday } from '../history.js';
 import { parsePersonaMarkdown, serializePersonaMarkdown } from '../persona.js';
 import { parseEnvBool } from '../pipeline.js';
 import {
@@ -186,6 +186,27 @@ test('enforceXLength, stripJsonCodeFences, and parseEnvBool behave deterministic
   assert.equal(parseEnvBool(''), false);
   assert.equal(parseEnvBool(undefined, false), false);
   assert.equal(parseEnvBool(undefined, true), true);
+
+  // Verify IST same-day duplicate guard
+  const now = new Date('2026-11-28T05:43:00Z'); // 11:13 AM IST on Nov 28
+  assert.equal(getIstDateKey(now), '2026-11-28');
+  const prevDayOnly: RunHistoryEntry[] = [
+    {
+      timestamp: '2026-11-27T13:24:09Z', // 6:54 PM IST on Nov 27
+      dryRun: false,
+      trend: { title: 'Old', url: 'https://example.com', source: 'inc42.com', angle: 'a' },
+      content: { linkedinPost: 'a', xPost: 'b', modelUsed: 'gemini-3.8-flash' },
+      publish: {
+        linkedin: { platform: 'linkedin', status: 'published', message: 'ok' },
+        x: { platform: 'x', status: 'skipped', message: 'skipped' },
+      },
+    },
+  ];
+  assert.equal(hasPublishedToday(prevDayOnly, now), false);
+  const sameDayPublished: RunHistoryEntry[] = [
+    { ...prevDayOnly[0], timestamp: '2026-11-28T04:17:00Z' }, // 9:47 AM IST on Nov 28
+  ];
+  assert.equal(hasPublishedToday(sameDayPublished, now), true);
 });
 
 test('LinkedIn payload builders, token expiry check, prompt builder, and X intent URL', () => {

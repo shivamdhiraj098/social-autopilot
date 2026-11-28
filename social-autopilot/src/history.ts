@@ -32,6 +32,32 @@ export async function appendHistory(
   return updated;
 }
 
+export function getIstDateKey(date: Date | string = new Date()): string {
+  const d = typeof date === 'string' ? new Date(date) : date;
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(d);
+}
+
+export function hasPublishedToday(
+  history: RunHistoryEntry[],
+  now: Date = new Date()
+): boolean {
+  const todayKey = getIstDateKey(now);
+  return history.some((entry) => {
+    if (entry.dryRun) return false;
+    const publishedAnywhere =
+      entry.publish?.linkedin?.status === 'published' || entry.publish?.x?.status === 'published';
+    if (!publishedAnywhere) return false;
+    const ts = Date.parse(entry.timestamp);
+    if (!Number.isFinite(ts)) return false;
+    return getIstDateKey(new Date(ts)) === todayKey;
+  });
+}
+
 export function filterUnseenTrends(
   trends: TrendItem[],
   history: RunHistoryEntry[],
