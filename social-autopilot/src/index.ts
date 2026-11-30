@@ -1,23 +1,38 @@
 import path from 'node:path';
 import dotenv from 'dotenv';
+import { getPillarById } from './calendar.js';
 import { PROJECT_ROOT } from './persona.js';
 import { parseEnvBool, runPipeline } from './pipeline.js';
+import type { PillarId } from './types.js';
 
 dotenv.config({ path: path.join(PROJECT_ROOT, '.env') });
 
 async function main(): Promise<void> {
-  const args = new Set(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  const args = new Set(argv);
   const dryRun = args.has('--dry-run') || parseEnvBool(process.env.DRY_RUN, false);
   const skipLinkedIn = args.has('--skip-linkedin') ? true : undefined;
   const skipX = args.has('--skip-x') ? true : undefined;
 
-  const result = await runPipeline({ dryRun, skipLinkedIn, skipX });
+  const pillarFlag = argv.find((a) => a.startsWith('--pillar='))?.slice('--pillar='.length);
+  let pillarOverride: PillarId | undefined;
+  if (pillarFlag && pillarFlag !== 'auto') {
+    const matched = getPillarById(pillarFlag);
+    if (!matched) {
+      throw new Error(
+        `Unknown --pillar="${pillarFlag}". Valid pillars: big-brand-ig-campaign, unconventional-brand-growth, trending-reels-formats, non-business-inspo, channel-decode, organic-growth-positioning, weekly-social-recap`
+      );
+    }
+    pillarOverride = matched.id;
+  }
+
+  const result = await runPipeline({ dryRun, skipLinkedIn, skipX, pillarOverride });
 
   if (result.skippedAlreadyPostedToday) {
     return;
   }
 
-  console.log('\n================ LINKEDIN POST ================');
+  console.log(`\n================ LINKEDIN POST (${result.pillar.label}) ================`);
   console.log(result.generated.linkedinPost);
   console.log(`\n(${result.generated.linkedinPost.length} chars)`);
 

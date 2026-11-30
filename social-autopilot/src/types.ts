@@ -17,7 +17,7 @@ export interface PersonaProfile {
   raw: string;
 }
 
-export type TrendSourceType = 'google-trends' | 'reddit' | 'hacker-news' | 'rss';
+export type TrendSourceType = 'google-trends' | 'reddit' | 'hacker-news' | 'rss' | 'channel-roster';
 
 export interface TrendItem {
   id: string;
@@ -26,11 +26,41 @@ export interface TrendItem {
   source: string;
   sourceType: TrendSourceType;
   summary: string;
+  articleText?: string;
   publishedAt?: string;
   engagementScore?: number;
 }
 
+export type PillarId =
+  | 'big-brand-ig-campaign'
+  | 'unconventional-brand-growth'
+  | 'trending-reels-formats'
+  | 'non-business-inspo'
+  | 'channel-decode'
+  | 'organic-growth-positioning'
+  | 'weekly-social-recap';
+
+export interface ContentPillar {
+  id: PillarId;
+  dayOfWeek: number; // 0 = Sun, 1 = Mon, ... 6 = Sat (IST)
+  dayName: string;
+  label: string;
+  goal: string;
+  rssFeeds: string[];
+  includeGoogleTrends: boolean;
+  includeChannelsRoster?: boolean;
+  promptBlueprint: string;
+}
+
+export interface ChannelEntry {
+  handle: string;
+  category: string;
+  notes: string;
+}
+
 export interface GeneratedContent {
+  pillarId: PillarId;
+  pillarLabel: string;
   selectedTrendTitle: string;
   selectedTrendUrl: string;
   selectedTrendSource: string;
@@ -53,6 +83,8 @@ export interface PlatformPublishResult {
 export interface RunHistoryEntry {
   timestamp: string;
   dryRun: boolean;
+  pillarId?: PillarId;
+  pillarLabel?: string;
   trend: {
     title: string;
     url: string;
@@ -75,10 +107,12 @@ export interface PipelineOptions {
   skipLinkedIn?: boolean;
   skipX?: boolean;
   persistHistory?: boolean;
+  pillarOverride?: PillarId;
 }
 
 export interface PipelineResult {
   persona: PersonaProfile;
+  pillar: ContentPillar;
   fetchedCount: number;
   unseenCount: number;
   generated: GeneratedContent;

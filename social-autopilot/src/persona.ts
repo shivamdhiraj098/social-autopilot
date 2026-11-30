@@ -10,23 +10,25 @@ export const PROJECT_ROOT = path.resolve(__dirname, '..');
 export const DEFAULT_PERSONA_PATH = path.join(PROJECT_ROOT, 'persona.md');
 
 export const DEFAULT_PERSONA_CONFIG: PersonaConfig = {
-  name: 'Your Name',
+  name: 'shivam dhiraj',
   geo: 'IN',
   niche:
-    'Trending products & brands with standout marketing campaigns, social media strategy, AI tools for marketing/social media, and Gen AI (India + Global)',
+    'Social media strategy, Instagram Reels & Shorts formats, organic follower growth, online positioning, brand social campaigns, and decoding top channels (India + Global)',
   subreddits: [],
   rssFeeds: [
     'https://feeds.feedburner.com/SocialSamosa',
-    'https://inc42.com/feed/',
-    'https://news.google.com/rss/search?q=India+brand+marketing+campaign+viral+when:7d&hl=en-IN&gl=IN&ceid=IN:en',
-    'https://news.google.com/rss/search?q=generative+AI+marketing+social+media+tools+when:7d&hl=en-IN&gl=IN&ceid=IN:en',
-    'https://www.producthunt.com/feed',
+    'https://buffer.com/resources/rss/',
+    'https://www.socialmediatoday.com/feeds/news/',
+    'https://www.socialmediaexaminer.com/feed/',
     'https://www.marketingdive.com/feeds/news/',
-    'https://techcrunch.com/category/artificial-intelligence/feed/',
+    'https://www.tubefilter.com/feed/',
+    'https://knowyourmeme.com/newsfeed.rss',
+    'https://news.google.com/rss/search?q=Instagram+brand+campaign+India+when:14d&hl=en-IN&gl=IN&ceid=IN:en',
+    'https://news.google.com/rss/search?q=Instagram+Reels+trending+format+hooks+when:30d&hl=en-IN&gl=IN&ceid=IN:en',
   ],
   includeGoogleTrends: true,
-  includeHackerNews: true,
-  linkedinMaxChars: 1200,
+  includeHackerNews: false,
+  linkedinMaxChars: 1150,
   xMaxChars: 280,
   maxHashtags: 3,
 };

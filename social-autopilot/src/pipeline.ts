@@ -1,11 +1,13 @@
 import fs from 'node:fs/promises';
+import { enrichTopTrendsWithArticles } from './article.js';
+import { getPillarForDate, loadChannelRosterAsTrends } from './calendar.js';
 import { generateSocialContent } from './generator.js';
 import { appendHistory, filterUnseenTrends, hasPublishedToday, loadHistory } from './history.js';
 import { loadPersona } from './persona.js';
 import { publishToLinkedIn } from './publishers/linkedin.js';
 import { publishToX } from './publishers/x.js';
 import { fetchAllTrends } from './trends.js';
-import type { PipelineOptions, PipelineResult, RunHistoryEntry } from './types.js';
+import type { PipelineOptions, PipelineResult, RunHistoryEntry, TrendItem } from './types.js';
 
 export function parseEnvBool(value: string | undefined, defaultValue = false): boolean {
   if (value === undefined) return defaultValue;
@@ -24,6 +26,7 @@ async function writeGitHubSummary(result: PipelineResult): Promise<void> {
   const lines = [
     `## Social Autopilot Run (${result.historyEntry.dryRun ? 'Dry Run' : 'Live'})`,
     '',
+    `- **Today's Pillar (${result.pillar.dayName}):** ${result.pillar.label} (\`${result.pillar.id}\`)`,
     `- **Selected Trend:** [${result.generated.selectedTrendTitle}](${result.generated.selectedTrendUrl}) _(${result.generated.selectedTrendSource})_`,
     `- **Angle:** ${result.generated.angle}`,
     `- **Model Used:** \`${result.generated.modelUsed}\``,
@@ -44,13 +47,12 @@ async function writeGitHubSummary(result: PipelineResult): Promise<void> {
     '```text',
     result.generated.linkedinPost,
     '```',
-    '',
-    '### X (Twitter) Post',
-    '```text',
-    result.generated.xPost,
-    '```',
     ''
   );
+
+  if (result.x.status !== 'skipped') {
+    lines.push('### X (Twitter) Post', '```text', result.generated.xPost, '```', '');
+  }
 
   await fs.appendFile(summaryPath, `${lines.join('\n')}\n`, 'utf-8');
 }
@@ -59,6 +61,10 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
   const dryRun = options.dryRun ?? parseEnvBool(process.env.DRY_RUN, false);
   const skipLinkedIn = options.skipLinkedIn ?? false;
   const skipX = options.skipX ?? !parseEnvBool(process.env.ENABLE_X, false);
+  const pillar = getPillarForDate(
+    new Date(),
+    options.pillarOverride ?? process.env.PILLAR_OVERRIDE
+  );
 
   // Secret-safe preflight check (never logs actual keys or webhook URLs)
   const hasGeminiKey = Boolean(process.env.GEMINI_API_KEY?.trim());
@@ -68,6 +74,7 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
   );
   console.log(`\n[0/5] Preflight config:`);
   console.log(`      Mode: ${dryRun ? 'DRY RUN (no publishing)' : 'LIVE'}`);
+  console.log(`      Pillar (${pillar.dayName}): ${pillar.label} [${pillar.id}]`);
   console.log(`      GEMINI_API_KEY: ${hasGeminiKey ? 'configured' : 'MISSING'}`);
   console.log(
     `      LinkedIn target: ${skipLinkedIn ? 'skipped' : hasWebhook ? 'Make.com Webhook (configured)' : hasLinkedInToken ? 'Direct LinkedIn API (configured)' : 'MISSING'}`
@@ -85,6 +92,8 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
       `[Skip] Already published a post today (IST). Catch-up backup slot exiting cleanly with no duplicate post.`
     );
     const emptyContent = {
+      pillarId: pillar.id,
+      pillarLabel: pillar.label,
       selectedTrendTitle: '',
       selectedTrendUrl: '',
       selectedTrendSource: '',
@@ -105,6 +114,7 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
     };
     return {
       persona,
+      pillar,
       fetchedCount: 0,
       unseenCount: 0,
       generated: emptyContent,
@@ -113,6 +123,8 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
       historyEntry: {
         timestamp: new Date().toISOString(),
         dryRun: false,
+        pillarId: pillar.id,
+        pillarLabel: pillar.label,
         trend: { title: '', url: '', source: '', angle: '' },
         content: { linkedinPost: '', xPost: '', modelUsed: 'skipped' },
         publish: { linkedin: skippedLi, x: skippedX },
@@ -121,8 +133,36 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
     };
   }
 
-  console.log(`[2/5] Fetching live free trends...`);
-  const { trends, sourceSummary } = await fetchAllTrends(persona.config);
+  console.log(`[2/5] Fetching pillar-matched social media feeds (${pillar.label})...`);
+  let { trends, sourceSummary } = await fetchAllTrends(persona.config, pillar);
+
+  // For Friday's Channel Decode pillar, blend in unseen top Instagram channels from channels.md
+  if (pillar.includeChannelsRoster) {
+    const rosterTrends = await loadChannelRosterAsTrends(history);
+    if (rosterTrends.length > 0) {
+      sourceSummary.push({
+        source: 'Top Instagram Channels Roster (channels.md)',
+        count: rosterTrends.length,
+      });
+      // Interleave roster channels right near the top alongside weekly creator news
+      const combined: TrendItem[] = [];
+      const maxLen = Math.max(trends.length, rosterTrends.length);
+      for (let i = 0; i < maxLen; i++) {
+        if (rosterTrends[i]) combined.push(rosterTrends[i]);
+        if (trends[i]) combined.push(trends[i]);
+      }
+      trends = combined;
+    }
+  }
+
+  // Fallback to persona.md feeds only if pillar feeds returned fewer than 4 items
+  if (trends.length < 4) {
+    console.warn(`      Pillar feeds returned ${trends.length} items — adding persona.md fallback feeds...`);
+    const fallback = await fetchAllTrends(persona.config);
+    trends = [...trends, ...fallback.trends];
+    sourceSummary = [...sourceSummary, ...fallback.sourceSummary];
+  }
+
   for (const s of sourceSummary) {
     if (s.error) {
       console.warn(`      - ${s.source}: failed (${s.error})`);
@@ -132,17 +172,21 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
   }
 
   const unseen = filterUnseenTrends(trends, history);
-  const pool = unseen.length > 0 ? unseen : trends;
-  console.log(`      Total unique trends: ${trends.length} | Unseen (last 30d): ${unseen.length}`);
+  const basePool = unseen.length > 0 ? unseen : trends;
+  console.log(`      Total unique items: ${trends.length} | Unseen (last 30d): ${unseen.length}`);
 
-  if (pool.length === 0) {
+  if (basePool.length === 0) {
     throw new Error('Could not fetch any trends from configured sources. Check internet connectivity or RSS URLs.');
   }
 
-  console.log(`[3/5] Generating LinkedIn & X posts via Google Gemini Free Tier...`);
-  const generated = await generateSocialContent(persona, pool);
+  // Enrich top candidates with full article text (graceful fallback to RSS summary if blocked)
+  const { trends: enrichedPool, enrichedCount } = await enrichTopTrendsWithArticles(basePool, 6);
+  console.log(`      Deeper context: enriched ${enrichedCount} top articles with full body text.`);
+
+  console.log(`[3/5] Generating Simple English post for "${pillar.label}" via Gemini Free Tier...`);
+  const generated = await generateSocialContent(persona, enrichedPool, pillar);
   console.log(`      Model: ${generated.modelUsed}`);
-  console.log(`      Chosen Trend: "${generated.selectedTrendTitle}" (${generated.selectedTrendSource})`);
+  console.log(`      Chosen Topic: "${generated.selectedTrendTitle}" (${generated.selectedTrendSource})`);
   console.log(`      Angle: ${generated.angle}`);
 
   console.log(`[4/5] Publishing (${dryRun ? 'DRY RUN' : 'LIVE'})...`);
@@ -167,6 +211,8 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
   const historyEntry: RunHistoryEntry = {
     timestamp: new Date().toISOString(),
     dryRun,
+    pillarId: pillar.id,
+    pillarLabel: pillar.label,
     trend: {
       title: generated.selectedTrendTitle,
       url: generated.selectedTrendUrl,
@@ -196,6 +242,7 @@ export async function runPipeline(options: PipelineOptions = {}): Promise<Pipeli
 
   const result: PipelineResult = {
     persona,
+    pillar,
     fetchedCount: trends.length,
     unseenCount: unseen.length,
     generated,

@@ -1,6 +1,7 @@
 import http from 'node:http';
 import path from 'node:path';
 import dotenv from 'dotenv';
+import { getPillarForDate } from './calendar.js';
 import { loadHistory } from './history.js';
 import { loadPersona, PROJECT_ROOT, savePersona } from './persona.js';
 import { runPipeline } from './pipeline.js';
@@ -372,7 +373,8 @@ const HTML_PAGE = `<!doctype html>
         if (!res.ok) throw new Error(data.error || 'Dry run failed');
         const g = data.generated;
         $('previewContent').innerHTML =
-          '<div class="meta"><b>Trend:</b> <a target="_blank" style="color:#93c5fd;" href="' + escapeHtml(g.selectedTrendUrl) + '">' + escapeHtml(g.selectedTrendTitle) + '</a> (' + escapeHtml(g.selectedTrendSource) + ')</div>'
+          '<div class="meta"><b>Pillar:</b> <span class="pill">' + escapeHtml(g.pillarLabel || data.pillar?.label || '') + '</span></div>'
+          + '<div class="meta"><b>Trend:</b> <a target="_blank" style="color:#93c5fd;" href="' + escapeHtml(g.selectedTrendUrl) + '">' + escapeHtml(g.selectedTrendTitle) + '</a> (' + escapeHtml(g.selectedTrendSource) + ')</div>'
           + '<div class="meta"><b>Angle:</b> ' + escapeHtml(g.angle) + ' &bull; <b>Model:</b> ' + escapeHtml(g.modelUsed) + '</div>'
           + '<h3 style="font-size:13px;margin:14px 0 4px;">LinkedIn (' + g.linkedinPost.length + ' chars)</h3>'
           + '<div class="post-box">' + escapeHtml(g.linkedinPost) + '</div>'
@@ -423,8 +425,9 @@ export function createStudioServer(): http.Server {
 
       if (method === 'GET' && url === '/api/trends') {
         const persona = await loadPersona();
-        const result = await fetchAllTrends(persona.config);
-        sendJson(res, 200, result);
+        const pillar = getPillarForDate();
+        const result = await fetchAllTrends(persona.config, pillar);
+        sendJson(res, 200, { ...result, pillar });
         return;
       }
 

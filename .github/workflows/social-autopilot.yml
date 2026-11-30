@@ -13,6 +13,20 @@ on:
         required: false
         default: false
         type: boolean
+      pillar:
+        description: 'Content pillar (auto = today IST weekday)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - big-brand-ig-campaign
+          - unconventional-brand-growth
+          - trending-reels-formats
+          - non-business-inspo
+          - channel-decode
+          - organic-growth-positioning
+          - weekly-social-recap
 
 permissions:
   contents: write
@@ -50,6 +64,7 @@ jobs:
           LINKEDIN_API_VERSION: ${{ vars.LINKEDIN_API_VERSION || '202610' }}
           ENABLE_X: ${{ vars.ENABLE_X || 'false' }}
           SKIP_IF_POSTED_TODAY: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
+          PILLAR_OVERRIDE: ${{ inputs.pillar != 'auto' && inputs.pillar || '' }}
           DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
         run: npm run post
 

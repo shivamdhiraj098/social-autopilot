@@ -1,4 +1,4 @@
-import type { PersonaConfig, TrendItem } from './types.js';
+import type { ContentPillar, PersonaConfig, TrendItem } from './types.js';
 
 const DEFAULT_TIMEOUT_MS = 10_000;
 const USER_AGENT =
@@ -268,34 +268,43 @@ export function normalizeTrendKey(text: string): string {
     .trim();
 }
 
-export async function fetchAllTrends(config: PersonaConfig): Promise<{
+export async function fetchAllTrends(
+  config: PersonaConfig,
+  pillar?: ContentPillar
+): Promise<{
   trends: TrendItem[];
   sourceSummary: Array<{ source: string; count: number; error?: string }>;
 }> {
   const tasks: Array<{ label: string; promise: Promise<TrendItem[]> }> = [];
 
-  if (config.includeGoogleTrends) {
-    tasks.push({
-      label: `Google Trends (${config.geo})`,
-      promise: fetchGoogleTrends(config.geo),
-    });
-  }
+  const rssList = pillar ? pillar.rssFeeds : config.rssFeeds;
+  const useGoogleTrends = pillar ? pillar.includeGoogleTrends : config.includeGoogleTrends;
+  const useHackerNews = pillar ? false : config.includeHackerNews;
 
-  for (const feedUrl of config.rssFeeds) {
+  for (const feedUrl of rssList) {
     tasks.push({
       label: getHostnameLabel(feedUrl),
       promise: fetchCustomRss(feedUrl),
     });
   }
 
-  for (const sub of config.subreddits) {
+  if (useGoogleTrends) {
     tasks.push({
-      label: `r/${sub}`,
-      promise: fetchSubredditTrends(sub),
+      label: `Google Trends (${config.geo})`,
+      promise: fetchGoogleTrends(config.geo),
     });
   }
 
-  if (config.includeHackerNews) {
+  if (!pillar) {
+    for (const sub of config.subreddits) {
+      tasks.push({
+        label: `r/${sub}`,
+        promise: fetchSubredditTrends(sub),
+      });
+    }
+  }
+
+  if (useHackerNews) {
     tasks.push({
       label: 'Hacker News',
       promise: fetchHackerNewsTrends(),

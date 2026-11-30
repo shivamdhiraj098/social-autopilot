@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
 import http from 'node:http';
 import test from 'node:test';
+import { extractReadableArticleText } from '../article.js';
+import {
+  DEFAULT_CHANNELS_PATH,
+  getPillarForDate,
+  parseChannelsMarkdown,
+  WEEKLY_PILLARS,
+} from '../calendar.js';
 import { buildGenerationPrompt, enforceXLength, stripJsonCodeFences } from '../generator.js';
 import { filterUnseenTrends, getIstDateKey, hasPublishedToday } from '../history.js';
 import { parsePersonaMarkdown, serializePersonaMarkdown } from '../persona.js';
@@ -236,18 +244,62 @@ test('LinkedIn payload builders, token expiry check, prompt builder, and X inten
   assert.equal(intent, 'https://x.com/intent/tweet?text=Great%20AI%20campaign%20insight!');
 
   const persona = parsePersonaMarkdown('---\nname: "Test"\ngeo: "IN"\n---\nMy voice.');
-  const prompt = buildGenerationPrompt(persona, [
-    {
-      id: '1',
-      title: 'Test Trend',
-      url: 'https://example.com',
-      source: 'inc42.com',
-      sourceType: 'rss',
-      summary: 'Summary',
-    },
-  ]);
-  assert.match(prompt, /Primary Region: IN/);
-  assert.match(prompt, /\[1\] Source: inc42\.com/);
+  const pillar = getPillarForDate(new Date('2026-11-30T05:00:00Z')); // Monday IST
+  const prompt = buildGenerationPrompt(
+    persona,
+    [
+      {
+        id: '1',
+        title: 'Test Trend',
+        url: 'https://example.com',
+        source: 'SocialSamosa',
+        sourceType: 'rss',
+        summary: 'Summary',
+        articleText: 'Full article body about a brand Instagram campaign.',
+      },
+    ],
+    pillar
+  );
+  assert.match(prompt, /Region: IN/);
+  assert.match(prompt, /\[1\] Source: SocialSamosa/);
+  assert.match(prompt, /Article Details:/);
+  assert.match(prompt, /STRICT SIMPLE ENGLISH RULES/);
+  assert.match(prompt, /Big Brand Instagram Campaign/);
+});
+
+test('7-day pillar calendar, channel roster parser, and article text extractor work cleanly', async () => {
+  assert.equal(WEEKLY_PILLARS.length, 7);
+  // 2026-11-30 is Monday in IST
+  assert.equal(getPillarForDate(new Date('2026-11-30T05:00:00Z')).id, 'big-brand-ig-campaign');
+  assert.equal(getPillarForDate(new Date('2026-12-01T05:00:00Z')).id, 'unconventional-brand-growth');
+  assert.equal(getPillarForDate(new Date('2026-12-02T05:00:00Z')).id, 'trending-reels-formats');
+  assert.equal(getPillarForDate(new Date('2026-12-03T05:00:00Z')).id, 'non-business-inspo');
+  assert.equal(getPillarForDate(new Date('2026-12-04T05:00:00Z')).id, 'channel-decode');
+  assert.equal(getPillarForDate(new Date('2026-12-05T05:00:00Z')).id, 'organic-growth-positioning');
+  assert.equal(getPillarForDate(new Date('2026-12-06T05:00:00Z')).id, 'weekly-social-recap');
+  assert.equal(getPillarForDate(new Date('2026-11-30T05:00:00Z'), 'channel-decode').id, 'channel-decode');
+
+  const rawChannels = await fs.readFile(DEFAULT_CHANNELS_PATH, 'utf-8');
+  const channels = parseChannelsMarkdown(rawChannels);
+  assert.ok(channels.length >= 15, `Expected >= 15 starter channels, got ${channels.length}`);
+  assert.ok(channels.some((c) => c.handle === '@zomato'));
+  assert.ok(channels.some((c) => c.handle === '@duolingo'));
+
+  const html = `<html><body>
+    <nav><p>Home About Contact Subscribe to our newsletter now</p></nav>
+    <article>
+      <p>Short</p>
+      <p>Instagram Trial Reels lets creators test new video ideas with non-followers before pushing them to their main grid.</p>
+      <p>Brands using this feature can spot winning hooks fast without hurting their regular engagement rate.</p>
+      <script>console.log("ignore me")</script>
+    </article>
+    <footer><p>All rights reserved privacy policy cookie settings</p></footer>
+  </body></html>`;
+  const extracted = extractReadableArticleText(html);
+  assert.match(extracted, /Instagram Trial Reels/);
+  assert.match(extracted, /winning hooks fast/);
+  assert.ok(!extracted.includes('console.log'));
+  assert.ok(!extracted.includes('All rights reserved'));
 });
 
 test('publishToLinkedIn verifies Make.com webhook delivery, dry-run safety, error handling, and secret redaction', async () => {

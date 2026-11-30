@@ -1,5 +1,6 @@
 import { GoogleGenAI, Type } from '@google/genai';
-import type { GeneratedContent, PersonaProfile, TrendItem } from './types.js';
+import { getPillarForDate } from './calendar.js';
+import type { ContentPillar, GeneratedContent, PersonaProfile, TrendItem } from './types.js';
 
 export const FALLBACK_MODELS = [
   'gemini-3.8-flash',
@@ -23,17 +24,24 @@ export function stripJsonCodeFences(raw: string): string {
   return fenced ? fenced[1].trim() : trimmed;
 }
 
+export function formatLinkedInPost(text: string): string {
+  let out = text.replace(/\r\n/g, '\n').trim();
+  // Ensure arrow bullets always start on their own line even if a lightweight model omits newlines
+  out = out.replace(/([^\n])\s*(→\s+)/g, '$1\n$2');
+  // Collapse 3+ blank lines down to clean double-newline spacing
+  out = out.replace(/\n{3,}/g, '\n\n');
+  return out;
+}
+
 export function enforceXLength(text: string, maxChars = 280): string {
   const cleaned = text.replace(/\r\n/g, '\n').trim();
   if (cleaned.length <= maxChars) return cleaned;
 
-  // First try dropping trailing hashtags if that brings it under the limit
   const withoutTrailingTags = cleaned.replace(/(?:\s+#[A-Za-z0-9_]+)+\s*$/, '').trim();
   if (withoutTrailingTags.length > 0 && withoutTrailingTags.length <= maxChars) {
     return withoutTrailingTags;
   }
 
-  // Otherwise trim cleanly at the last sentence or word boundary
   const slice = cleaned.slice(0, maxChars - 1);
   const lastSentence = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '));
   if (lastSentence > maxChars * 0.65) {
@@ -44,43 +52,57 @@ export function enforceXLength(text: string, maxChars = 280): string {
   return `${cut.replace(/[\s,;:-]+$/, '')}…`;
 }
 
-export function buildGenerationPrompt(persona: PersonaProfile, trends: TrendItem[]): string {
+export function buildGenerationPrompt(
+  persona: PersonaProfile,
+  trends: TrendItem[],
+  pillar: ContentPillar = getPillarForDate()
+): string {
   const { config, body } = persona;
   const candidateBlock = trends
-    .map(
-      (t, i) =>
-        `[${i + 1}] Source: ${t.source}\nTitle: ${t.title}\nSummary: ${t.summary}\nURL: ${t.url}`
-    )
-    .join('\n\n');
+    .map((t, i) => {
+      const details = t.articleText
+        ? `\nArticle Details:\n${t.articleText}`
+        : `\nSummary: ${t.summary}`;
+      return `[${i + 1}] Source: ${t.source}\nTitle: ${t.title}${details}\nURL: ${t.url}`;
+    })
+    .join('\n\n---\n\n');
 
-  return `You are ghostwriting authentic, high-signal short social media content for ${config.name}.
+  return `You are writing a high-value, super easy-to-read LinkedIn post for ${config.name}.
 
-=== PERSONA, THINKING & RULES ===
-Primary Region: ${config.geo}
+=== GOAL OF THIS LINKEDIN PAGE ===
+People follow ${config.name} for ONE clear reason:
+To stay 100% updated on social media, Instagram Reels/Shorts formats, organic follower growth, online positioning, brand campaigns, and practical video/content ideas they can actually use for their own business or client pages.
+
+=== TODAY'S CONTENT PILLAR (${pillar.dayName.toUpperCase()}) ===
+Pillar: ${pillar.label}
+Goal: ${pillar.goal}
+
+${pillar.promptBlueprint}
+
+=== PERSONA & VOICE ===
+Region: ${config.geo}
 Core Niche: ${config.niche}
 
 ${body}
 
-=== LIVE TRENDS AVAILABLE TODAY ===
+=== STRICT SIMPLE ENGLISH RULES (MUST FOLLOW) ===
+1. Write in VERY SIMPLE, everyday English (6th–8th grade reading level). Anyone should read and understand the whole post in 20 seconds on a phone.
+2. Use short, common words. Short sentences (mostly 6–14 words). One clear idea per line.
+3. BANNED JARGON & AI WORDS — NEVER use words like: "regulatory transparency", "experiential touchpoints", "synthetic fatigue", "health halo", "leverage", "paradigm", "ecosystem", "synergy", "elevate", "delve", "landscape", "game-changer", "unlock", "revolutionize", "resonate deeply", "holistic", "cutting-edge", "robust", "utilize", "amplify", "testament", "pivoting hard".
+   - Instead of "leverage", write "use".
+   - Instead of "experiential touchpoints", write "real-life events".
+   - Instead of "audience retention mechanics", write "why people keep watching".
+   - Instead of "online positioning dynamics", write "how a page stands out".
+4. Zero fake facts: only use real details from the provided candidates/notes below. Never make up follower counts, percentages, or revenue numbers.
+5. Make it genuinely useful for social media managers, creators, and business owners — give concrete hooks, examples, or steps they can actually copy.
+6. Keep LinkedIn post under ${config.linkedinMaxChars} characters (sweet spot: 650–1,050 chars), max ${config.maxHashtags} simple hashtags (or 0 if cleaner), 0–2 emojis max.
+7. Also return a short X post under ${config.xMaxChars} characters in the same simple English.
+
+=== FRESH SOURCES FOR TODAY'S PILLAR ===
 ${candidateBlock}
 
-=== YOUR TASK ===
-1. Pick the SINGLE best trend (by index 1..${trends.length}) that strongly fits the persona's niche (${config.niche}), region (${config.geo}), and "This Week's Focus". Prefer standout brand marketing campaigns, D2C/product launches, social media strategies, AI marketing tools, or practical Gen AI breakthroughs over generic politics/sports/celebrity gossip.
-2. Formulate a sharp, original angle reflecting how ${config.name} thinks.
-3. Write two platform-native short marketing posts based ONLY on the facts in the chosen trend (never fabricate statistics or claims):
-   - **LinkedIn post**:
-     - Strong 1-line hook that earns the click/read.
-     - Short, mobile-friendly 1–2 line paragraphs.
-     - Specific takeaway marketers/founders/creators can actually apply.
-     - Natural closing question or takeaway.
-     - Maximum ${config.linkedinMaxChars} characters.
-     - At most ${config.maxHashtags} relevant hashtags at the very end (or 0 if cleaner).
-   - **X (Twitter) post**:
-     - Razor-sharp standalone insight on the same trend.
-     - STRICTLY under ${config.xMaxChars} characters (aim for 190–255 characters so it reads effortlessly).
-     - At most 1–2 hashtags (or 0 if cleaner).
-4. Strictly follow every rule in the "Never Do" section. Avoid robotic AI clichés.
-
+=== OUTPUT ===
+Pick the SINGLE best candidate (index 1..${trends.length}) that fits today's pillar ("${pillar.label}") and write the post following today's blueprint and the Simple English rules strictly.
 Return ONLY valid JSON matching the requested schema.`;
 }
 
@@ -102,6 +124,7 @@ function sanitizeErrorMessage(err: unknown, secret?: string): string {
 export async function generateSocialContent(
   persona: PersonaProfile,
   trends: TrendItem[],
+  pillar: ContentPillar = getPillarForDate(),
   apiKey = process.env.GEMINI_API_KEY
 ): Promise<GeneratedContent> {
   const trimmedKey = apiKey?.trim();
@@ -115,8 +138,8 @@ export async function generateSocialContent(
     throw new Error('No fresh trends available to generate content from.');
   }
 
-  const candidates = trends.slice(0, 28);
-  const prompt = buildGenerationPrompt(persona, candidates);
+  const candidates = trends.slice(0, 20);
+  const prompt = buildGenerationPrompt(persona, candidates, pillar);
 
   const preferred = process.env.GEMINI_MODEL?.trim();
   const modelsToTry = Array.from(
@@ -138,7 +161,7 @@ export async function generateSocialContent(
           model,
           contents: prompt,
           config: {
-            temperature: 0.8,
+            temperature: 0.75,
             abortSignal: AbortSignal.timeout(MODEL_TIMEOUT_MS),
             responseMimeType: 'application/json',
             responseSchema: {
@@ -146,19 +169,19 @@ export async function generateSocialContent(
               properties: {
                 selectedTrendIndex: {
                   type: Type.INTEGER,
-                  description: `1-based index of the chosen trend between 1 and ${candidates.length}.`,
+                  description: `1-based index of the chosen candidate between 1 and ${candidates.length}.`,
                 },
                 angle: {
                   type: Type.STRING,
-                  description: 'One-sentence explanation of the unique angle chosen for this persona.',
+                  description: 'One simple sentence explaining the angle for today.',
                 },
                 linkedinPost: {
                   type: Type.STRING,
-                  description: `Ready-to-publish LinkedIn post, max ${persona.config.linkedinMaxChars} characters.`,
+                  description: `Ready-to-publish LinkedIn post in very simple English. MUST include blank lines (\\n\\n) between short 1–2 line paragraphs and a newline (\\n) before every → bullet. Max ${persona.config.linkedinMaxChars} characters.`,
                 },
                 xPost: {
                   type: Type.STRING,
-                  description: `Ready-to-publish X/Twitter post, strictly <= ${persona.config.xMaxChars} characters.`,
+                  description: `Ready-to-publish X post in very simple English, strictly <= ${persona.config.xMaxChars} characters.`,
                 },
               },
               required: ['selectedTrendIndex', 'angle', 'linkedinPost', 'xPost'],
@@ -178,7 +201,7 @@ export async function generateSocialContent(
         );
         const chosen = candidates[idx];
 
-        const linkedinPost = (parsed.linkedinPost || '').replace(/\r\n/g, '\n').trim();
+        const linkedinPost = formatLinkedInPost(parsed.linkedinPost || '');
         const xPost = enforceXLength(parsed.xPost || '', persona.config.xMaxChars);
 
         if (!linkedinPost || !xPost) {
@@ -186,6 +209,8 @@ export async function generateSocialContent(
         }
 
         return {
+          pillarId: pillar.id,
+          pillarLabel: pillar.label,
           selectedTrendTitle: chosen.title,
           selectedTrendUrl: chosen.url,
           selectedTrendSource: chosen.source,
