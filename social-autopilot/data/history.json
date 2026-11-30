@@ -1,5 +1,34 @@
 [
   {
+    "timestamp": "2026-11-30T03:59:42.144Z",
+    "dryRun": false,
+    "trend": {
+      "title": "42% of traditional marketing tasks will be handled by gen-AI by 2029: Report",
+      "url": "https://www.socialsamosa.com/report/42-traditional-marketing-tasks-handled-gen-ai-2029-8762451",
+      "source": "SocialSamosa",
+      "angle": "Analyzing how generative AI is shifting from a hype-driven novelty to an operational necessity for scaling content execution."
+    },
+    "content": {
+      "linkedinPost": "Most marketing teams treat personalization like a manual bottleneck.\n\nA recent report highlights that nearly 42% of traditional marketing tasks will be handled by generative AI by 2029.\n\nThe real shift isn't about replacing creative talent. It is about removing the friction of asset creation across languages, channels, and formats.\n\nIf your team is still spending days on repetitive localization and asset variations, you are burning runway on execution instead of strategy.\n\nAre you using Gen AI to scale output or just speed up drafting?",
+      "xPost": "42% of traditional marketing tasks will be handled by generative AI by 2029. The bottleneck was never creative ideas; it was asset volume across channels. Use AI to compress execution time, not to flood feeds with bland content.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=42%25%20of%20traditional%20marketing%20tasks%20will%20be%20handled%20by%20generative%20AI%20by%202029.%20The%20bottleneck%20was%20never%20creative%20ideas%3B%20it%20was%20asset%20volume%20across%20channels.%20Use%20AI%20to%20compress%20execution%20time%2C%20not%20to%20flood%20feeds%20with%20bland%20content.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-11-29T08:03:29.939Z",
     "dryRun": false,
     "trend": {
