@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-11-30T07:52:34.297Z",
+    "dryRun": false,
+    "pillarId": "big-brand-ig-campaign",
+    "pillarLabel": "Big Brand Instagram Campaign",
+    "trend": {
+      "title": "Vaidya Sane Ayurved Laboratories ropes in Sonu Sood as brand ambassador",
+      "url": "https://www.socialsamosa.com/industry-updates/vaidya-sane-ayurved-laboratories-sonu-sood-brand-ambassador-8762003",
+      "source": "SocialSamosa",
+      "angle": "Madhavbaug bringing in Sonu Sood to promote Ayurvedic heart care and preventive health in semi-urban areas."
+    },
+    "content": {
+      "linkedinPost": "A health brand just teamed up with Sonu Sood to target small towns on social media. Here is what they did right:\n\nMadhavbaug (Vaidya Sane Ayurved Laboratories) signed actor Sonu Sood as their brand ambassador.\n\nThey want to push Ayurveda and heart care in semi-urban and rural areas.\n\nHere is why this campaign works for brand trust:\n→ Using a known face with a strong public trust record.\n→ Focusing the message on preventive care instead of just selling products.\n→ Targeting fast-growing semi-urban regions where health awareness is rising.\n\nHow your small business can copy this:\nPartner with a trusted local micro-creator in your city to vouch for your service instead of paying a big celebrity.\n\nWhat is your take on celebrity brand partnerships today?\n\n#SocialMediaStrategy #BrandCampaign #MarketingStrategy",
+      "xPost": "Madhavbaug partnered with Sonu Sood to push Ayurveda and heart care in smaller towns.\n\nWhy it works:\n→ Builds instant trust\n→ Focuses on preventive health\n→ Targets growing regions\n\nSmall business tip: Partner with a trusted local micro-creator instead of a big celebrity.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Madhavbaug%20partnered%20with%20Sonu%20Sood%20to%20push%20Ayurveda%20and%20heart%20care%20in%20smaller%20towns.%0A%0AWhy%20it%20works%3A%0A%E2%86%92%20Builds%20instant%20trust%0A%E2%86%92%20Focuses%20on%20preventive%20health%0A%E2%86%92%20Targets%20growing%20regions%0A%0ASmall%20business%20tip%3A%20Partner%20with%20a%20trusted%20local%20micro-creator%20instead%20of%20a%20big%20celebrity.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-11-30T03:59:42.144Z",
     "dryRun": false,
     "trend": {
