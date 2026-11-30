@@ -85,6 +85,18 @@ Core Niche: ${config.niche}
 
 ${body}
 
+=== MANDATORY HOOK & SELECTION RULES ===
+1. START WITH A SCROLL-STOPPING HOOK (LINE 1 IS EVERYTHING):
+   - Your very first line MUST grab attention immediately so readers click "...see more" on LinkedIn.
+   - Use sharp contrast, curiosity, a surprising real fact, or a direct call-out.
+   - Good hook examples:
+     • "A brand you barely knew 2 years ago just beat giant companies on Instagram. Here is how:"
+     • "Stop posting Reels that look like ads. Look at what this small brand did instead:"
+     • "Most business pages fight for views. This creator gets people to hit Follow in 5 seconds."
+   - NEVER open with boring, flat throat-clearing like "Social media is changing..." or "Today let's talk about...".
+2. PRIORITIZE NEWER & FAST-RISING PLAYERS:
+   - Whenever you choose between candidates, ALWAYS prefer newer, challenger, or fast-rising brands, D2C pages, and breakout creators who grew fast in a short time over giant decades-old legacy companies (unless today is Monday's Big Brand Campaign and a huge campaign is clearly the freshest story).
+
 === STRICT SIMPLE ENGLISH RULES (MUST FOLLOW) ===
 1. Write in VERY SIMPLE, everyday English (6th–8th grade reading level). Anyone should read and understand the whole post in 20 seconds on a phone.
 2. Use short, common words. Short sentences (mostly 6–14 words). One clear idea per line.

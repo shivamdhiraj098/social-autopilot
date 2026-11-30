@@ -22,9 +22,27 @@ export const SOCIAL_FEEDS = {
     'https://news.google.com/rss/search?q=Instagram+Reels+trending+format+hooks+when:30d&hl=en-IN&gl=IN&ceid=IN:en',
   gnCreatorGrowth:
     'https://news.google.com/rss/search?q=Instagram+creator+followers+growth+strategy+when:14d&hl=en-IN&gl=IN&ceid=IN:en',
+  gnBreakoutPlayers:
+    'https://news.google.com/rss/search?q=new+brand+OR+creator+went+viral+Instagram+fast+growth+when:14d&hl=en-IN&gl=IN&ceid=IN:en',
   gnViralMemesIn:
     'https://news.google.com/rss/search?q=viral+Instagram+reel+meme+trend+India+when:7d&hl=en-IN&gl=IN&ceid=IN:en',
 } as const;
+
+export const ALL_DAILY_SOCIAL_FEEDS: string[] = [
+  SOCIAL_FEEDS.socialSamosa,
+  SOCIAL_FEEDS.buffer,
+  SOCIAL_FEEDS.socialMediaToday,
+  SOCIAL_FEEDS.socialMediaExaminer,
+  SOCIAL_FEEDS.tubefilter,
+  SOCIAL_FEEDS.marketingDive,
+  SOCIAL_FEEDS.knowYourMeme,
+  SOCIAL_FEEDS.gnBreakoutPlayers,
+  SOCIAL_FEEDS.gnIgCampaignsIn,
+  SOCIAL_FEEDS.gnSocialGrowth,
+  SOCIAL_FEEDS.gnReelsFormats,
+  SOCIAL_FEEDS.gnCreatorGrowth,
+  SOCIAL_FEEDS.gnViralMemesIn,
+];
 
 export const WEEKLY_PILLARS: ContentPillar[] = [
   {
@@ -74,18 +92,18 @@ export const WEEKLY_PILLARS: ContentPillar[] = [
     dayOfWeek: 2,
     dayName: 'Tuesday',
     label: 'Unconventional Brand Growth',
-    goal: 'Decode a brand that used social media in a clever or unexpected way to grow organically.',
+    goal: 'Decode a newer or fast-rising brand that used social media in a clever or unexpected way to grow fast organically.',
     rssFeeds: [
+      SOCIAL_FEEDS.gnBreakoutPlayers,
       SOCIAL_FEEDS.gnSocialGrowth,
       SOCIAL_FEEDS.socialSamosa,
-      SOCIAL_FEEDS.marketingDive,
       SOCIAL_FEEDS.buffer,
     ],
     includeGoogleTrends: false,
     promptBlueprint: `PILLAR FORMAT — TUESDAY: UNCONVENTIONAL BRAND SOCIAL GROWTH
-- Pick a brand story or strategy from the list where a brand grew on social media without doing boring standard ads.
+- Pick a story where a newer, challenger, or fast-rising brand grew fast on social media without boring big-budget ads (always prefer newer/breakout players over giant legacy corporations).
 - Structure:
-  1. Punchy simple hook comparing what normal brands do vs. what this brand did instead.
+  1. Scroll-stopping 1-line hook naming the brand or contrasting what old brands do vs. what this new player did.
   2. Explain their smart social media move in plain, everyday English.
   3. Break down the exact positioning or content lesson in 2–3 short points.
   4. End with a simple question for marketers and founders.`,
@@ -139,8 +157,9 @@ export const WEEKLY_PILLARS: ContentPillar[] = [
     dayOfWeek: 5,
     dayName: 'Friday',
     label: 'Channel Decode of the Week',
-    goal: 'Decode a top-followed or trending Instagram/creator channel — how they grew followers, their repeatable video style, and what businesses can copy.',
+    goal: 'Decode a fast-rising or standout Instagram/creator channel — how they grew followers quickly, their repeatable video style, and what businesses can copy.',
     rssFeeds: [
+      SOCIAL_FEEDS.gnBreakoutPlayers,
       SOCIAL_FEEDS.tubefilter,
       SOCIAL_FEEDS.gnCreatorGrowth,
       SOCIAL_FEEDS.socialMediaToday,
@@ -148,10 +167,10 @@ export const WEEKLY_PILLARS: ContentPillar[] = [
     includeGoogleTrends: false,
     includeChannelsRoster: true,
     promptBlueprint: `PILLAR FORMAT — FRIDAY: CHANNEL DECODE OF THE WEEK
-- Pick either a trending creator/channel from the news list OR one of the featured Instagram channels from the roster in the list.
+- Prefer a newer, fast-rising creator or breakout brand channel from the news list or the featured Instagram channels roster (prioritize newer/fast-growing players over decades-old legacy giants).
 - IMPORTANT: Only state real strategies and traits supported by the provided notes/article — never invent fake follower counts or fake stats!
 - Structure:
-  1. Simple hook naming the channel/creator (e.g., "Why people actually hit Follow on @handle (and keep watching):").
+  1. Scroll-stopping 1-line hook naming the channel/creator and what makes their fast growth stand out.
   2. Decode their growth playbook in 3 clear, simple bullets:
      → Their hook / first 3 seconds
      → Their repeatable content format or series

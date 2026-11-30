@@ -1,3 +1,4 @@
+import { ALL_DAILY_SOCIAL_FEEDS } from './calendar.js';
 import type { ContentPillar, PersonaConfig, TrendItem } from './types.js';
 
 const DEFAULT_TIMEOUT_MS = 10_000;
@@ -277,7 +278,10 @@ export async function fetchAllTrends(
 }> {
   const tasks: Array<{ label: string; promise: Promise<TrendItem[]> }> = [];
 
-  const rssList = pillar ? pillar.rssFeeds : config.rssFeeds;
+  // Visit ALL live social media sites every single day, keeping today's pillar feeds first in priority order
+  const rssList = pillar
+    ? Array.from(new Set([...pillar.rssFeeds, ...ALL_DAILY_SOCIAL_FEEDS, ...config.rssFeeds]))
+    : Array.from(new Set([...config.rssFeeds, ...ALL_DAILY_SOCIAL_FEEDS]));
   const useGoogleTrends = pillar ? pillar.includeGoogleTrends : config.includeGoogleTrends;
   const useHackerNews = pillar ? false : config.includeHackerNews;
 
