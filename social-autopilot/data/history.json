@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-01T03:59:18.357Z",
+    "dryRun": false,
+    "pillarId": "unconventional-brand-growth",
+    "pillarLabel": "Unconventional Brand Growth",
+    "trend": {
+      "title": "Why Chime took its marketing in-house — and what it has learned so far",
+      "url": "https://www.marketingdive.com/news/why-chime-took-its-marketing-in-house-and-what-it-has-learned-so-far/874935/",
+      "source": "marketingdive.com",
+      "angle": "How fintech brand Chime took its marketing in-house and partnered with Major League Soccer to drive massive organic growth."
+    },
+    "content": {
+      "linkedinPost": "Most companies waste months paying outside agencies for boring brand ads on social media.\n\nThis fast-rising fintech brand decided to do something different.\n\nChime brought its entire marketing team in-house to build a real connection with everyday users.\n\nHere is what made their social strategy work:\n→ They teamed up with Major League Soccer for a multiyear partnership to reach real fans.\n→ They tied product features directly into everyday holiday spending.\n→ They treated marketing, software, and design as one complete user experience.\n\nStop hiding behind boring corporate ads on your page. Talk to your customers like real humans.\n\nHow do you handle your brand content right now?",
+      "xPost": "Most brands waste money on boring ads. This fintech brand brought marketing in-house, partnered with Major League Soccer, and focused on real human connection. Stop hiding behind corporate jargon. Talk to your users like real humans.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Most%20brands%20waste%20money%20on%20boring%20ads.%20This%20fintech%20brand%20brought%20marketing%20in-house%2C%20partnered%20with%20Major%20League%20Soccer%2C%20and%20focused%20on%20real%20human%20connection.%20Stop%20hiding%20behind%20corporate%20jargon.%20Talk%20to%20your%20users%20like%20real%20humans.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-11-30T07:52:34.297Z",
     "dryRun": false,
     "pillarId": "big-brand-ig-campaign",
