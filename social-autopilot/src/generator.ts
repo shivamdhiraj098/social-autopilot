@@ -28,8 +28,24 @@ export function formatLinkedInPost(text: string): string {
   let out = text.replace(/\r\n/g, '\n').trim();
   // Ensure arrow bullets always start on their own line even if a lightweight model omits newlines
   out = out.replace(/([^\n])\s*(→\s+)/g, '$1\n$2');
+  // Strip any accidental trailing engagement-bait question line (preserving trailing hashtag-only line if present)
+  const lines = out.split('\n');
+  let hashtagTail: string[] = [];
+  while (lines.length > 0 && /^(?:#[A-Za-z0-9_]+\s*)+$/.test(lines[lines.length - 1].trim())) {
+    hashtagTail.unshift(lines.pop()!.trim());
+  }
+  while (lines.length > 0 && lines[lines.length - 1].trim() === '') {
+    lines.pop();
+  }
+  while (lines.length > 1 && lines[lines.length - 1].trim().endsWith('?')) {
+    lines.pop();
+    while (lines.length > 0 && lines[lines.length - 1].trim() === '') {
+      lines.pop();
+    }
+  }
+  out = hashtagTail.length > 0 ? `${lines.join('\n')}\n\n${hashtagTail.join('\n')}` : lines.join('\n');
   // Collapse 3+ blank lines down to clean double-newline spacing
-  out = out.replace(/\n{3,}/g, '\n\n');
+  out = out.replace(/\n{3,}/g, '\n\n').trim();
   return out;
 }
 
@@ -109,8 +125,9 @@ ${body}
    - Instead of "online positioning dynamics", write "how a page stands out".
 4. Zero fake facts: only use real details from the provided candidates/notes below. Never make up follower counts, percentages, or revenue numbers.
 5. Make it genuinely useful for social media managers, creators, and business owners — give concrete hooks, examples, or steps they can actually copy.
-6. Keep LinkedIn post under ${config.linkedinMaxChars} characters (sweet spot: 650–1,050 chars), max ${config.maxHashtags} simple hashtags (or 0 if cleaner), 0–2 emojis max.
-7. Also return a short X post under ${config.xMaxChars} characters in the same simple English.
+6. NO CLOSING QUESTIONS: NEVER end the post with a question (no "What do you think?", "Have you tried...?", "What is your take?"). Just end cleanly on your final statement or takeaway and stop.
+7. Keep LinkedIn post under ${config.linkedinMaxChars} characters (sweet spot: 650–1,050 chars), max ${config.maxHashtags} simple hashtags (or 0 if cleaner), 0–2 emojis max.
+8. Also return a short X post under ${config.xMaxChars} characters in the same simple English (no closing question either).
 
 === FRESH SOURCES FOR TODAY'S PILLAR ===
 ${candidateBlock}
@@ -191,7 +208,7 @@ export async function generateSocialContent(
                 },
                 linkedinPost: {
                   type: Type.STRING,
-                  description: `Ready-to-publish LinkedIn post in very simple English. If the post mentions any company, brand, creator, or platform, its exact name MUST appear in the very first line (never use vague teasers like "This brand"). MUST include blank lines (\\n\\n) between short 1–2 line paragraphs and a newline (\\n) before every → bullet. Max ${persona.config.linkedinMaxChars} characters.`,
+                  description: `Ready-to-publish LinkedIn post in very simple English. If the post mentions any company, brand, creator, or platform, its exact name MUST appear in the very first line (never use vague teasers like "This brand"). NEVER end with a question — just end cleanly on the final statement. MUST include blank lines (\\n\\n) between short 1–2 line paragraphs and a newline (\\n) before every → bullet. Max ${persona.config.linkedinMaxChars} characters.`,
                 },
                 xPost: {
                   type: Type.STRING,

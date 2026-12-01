@@ -106,7 +106,7 @@ export const WEEKLY_PILLARS: ContentPillar[] = [
   1. Scroll-stopping 1-line hook naming the brand or contrasting what old brands do vs. what this new player did.
   2. Explain their smart social media move in plain, everyday English.
   3. Break down the exact positioning or content lesson in 2–3 short points.
-  4. End with a simple question for marketers and founders.`,
+  4. End cleanly with 1 crisp closing takeaway line. Do NOT end with a question.`,
   },
   {
     id: 'trending-reels-formats',
@@ -127,7 +127,7 @@ export const WEEKLY_PILLARS: ContentPillar[] = [
   1. Clear hook telling social media managers what video format or Reels mechanic is working right now.
   2. Explain the format/feature in plain words (what happens in the first 3 seconds, how the video flows, why people watch till the end or share it).
   3. Give a ready-to-shoot step-by-step template a business page can film on a phone today.
-  4. End with a simple save/try prompt or question.`,
+  4. End cleanly with 1 short closing line. Do NOT end with a question.`,
   },
   {
     id: 'non-business-inspo',
@@ -196,7 +196,7 @@ export const WEEKLY_PILLARS: ContentPillar[] = [
   1. Sharp, simple hook calling out a common mistake business pages or creators make when trying to grow followers.
   2. Share the real insight from today's article/update in plain English.
   3. Give 3 simple, practical steps to improve organic reach, positioning, or follower conversion.
-  4. End with an easy question that invites social media managers to share their experience.`,
+  4. End cleanly with 1 strong closing statement. Do NOT end with a question.`,
   },
 ];
 

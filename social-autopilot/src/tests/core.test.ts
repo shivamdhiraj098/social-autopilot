@@ -9,7 +9,12 @@ import {
   parseChannelsMarkdown,
   WEEKLY_PILLARS,
 } from '../calendar.js';
-import { buildGenerationPrompt, enforceXLength, stripJsonCodeFences } from '../generator.js';
+import {
+  buildGenerationPrompt,
+  enforceXLength,
+  formatLinkedInPost,
+  stripJsonCodeFences,
+} from '../generator.js';
 import { filterUnseenTrends, getIstDateKey, hasPublishedToday } from '../history.js';
 import { parsePersonaMarkdown, serializePersonaMarkdown } from '../persona.js';
 import { parseEnvBool } from '../pipeline.js';
@@ -186,6 +191,15 @@ test('enforceXLength, stripJsonCodeFences, and parseEnvBool behave deterministic
 
   assert.equal(stripJsonCodeFences('```json\n{"a":1}\n```'), '{"a":1}');
   assert.equal(stripJsonCodeFences('{"a":1}'), '{"a":1}');
+
+  const withTrailingQ =
+    'Chime built its social team in-house.\n\nSpeed beats big agency retainers.\n\nWhat do you think?\n\n#Marketing';
+  const cleanedPost = formatLinkedInPost(withTrailingQ);
+  assert.equal(
+    cleanedPost,
+    'Chime built its social team in-house.\n\nSpeed beats big agency retainers.\n\n#Marketing'
+  );
+  assert.ok(!cleanedPost.includes('What do you think?'));
 
   assert.equal(parseEnvBool('true'), true);
   assert.equal(parseEnvBool(' TRUE '), true);
