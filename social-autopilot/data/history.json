@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-01T22:44:31.165Z",
+    "dryRun": false,
+    "pillarId": "trending-reels-formats",
+    "pillarLabel": "Trending Reels / Shorts Formats",
+    "trend": {
+      "title": "Do Hashtags Still Work on TikTok? Data From 9.5 Million Posts",
+      "url": "https://buffer.com/resources/tiktok-hashtags-data/",
+      "source": "buffer.com",
+      "angle": "Explaining how TikTok hashtag data can help social media managers optimize their short-form video reach."
+    },
+    "content": {
+      "linkedinPost": "TikTok hashtag data from 9.5 million posts just proved a very simple truth about short-form video reach.\n\nPosts with hashtags reach about 11 percent more people than posts without them.\n\nHere is how to use this data for your brand today:\n→ Pick 3 to 5 clear niche tags instead of spamming 30 random ones\n→ Mix broad category tags with specific topic keywords\n→ Test your hashtag mix across 10 Reels or Shorts before changing it\n\nStop guessing what works and let real data guide your content strategy.",
+      "xPost": "TikTok hashtag data from 9.5 million posts just proved that posts with hashtags reach 11% more people on average. Stop spamming 30 random tags and stick to 3 to 5 clear niche keywords for your Reels and Shorts today.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=TikTok%20hashtag%20data%20from%209.5%20million%20posts%20just%20proved%20that%20posts%20with%20hashtags%20reach%2011%25%20more%20people%20on%20average.%20Stop%20spamming%2030%20random%20tags%20and%20stick%20to%203%20to%205%20clear%20niche%20keywords%20for%20your%20Reels%20and%20Shorts%20today.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-01T03:59:18.357Z",
     "dryRun": false,
     "pillarId": "unconventional-brand-growth",
