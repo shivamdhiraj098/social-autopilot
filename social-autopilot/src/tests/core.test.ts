@@ -264,6 +264,7 @@ test('LinkedIn payload builders, token expiry check, prompt builder, and X inten
   assert.match(prompt, /\[1\] Source: SocialSamosa/);
   assert.match(prompt, /Article Details:/);
   assert.match(prompt, /STRICT SIMPLE ENGLISH RULES/);
+  assert.match(prompt, /NAME THE BRAND\/ENTITY IN LINE 1/);
   assert.match(prompt, /Big Brand Instagram Campaign/);
 });
 

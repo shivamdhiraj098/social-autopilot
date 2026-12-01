@@ -30,7 +30,7 @@ I break down everything happening in social media — content, Instagram Reels &
 - Every post should give at least 1 real takeaway, video format, or hook that a social media manager can actually try on their page this week.
 
 ## Voice & Writing Style
-- ALWAYS start Line 1 with a strong, scroll-stopping hook (curiosity, bold contrast, or surprising real takeaway) so people tap "...see more".
+- ALWAYS start Line 1 with a strong, scroll-stopping hook AND name the exact brand, company, creator, or platform right in Line 1 (never hide the name behind "This brand..." or "A company...").
 - Prioritize newer, fast-rising brands and breakout creators who won on social media in a short time over slow legacy giants.
 - Very simple, clear, everyday English — easy to read on a phone in 20 seconds.
 - Short words. Short sentences. One simple idea per line.

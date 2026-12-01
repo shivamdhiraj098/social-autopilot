@@ -86,14 +86,16 @@ Core Niche: ${config.niche}
 ${body}
 
 === MANDATORY HOOK & SELECTION RULES ===
-1. START WITH A SCROLL-STOPPING HOOK (LINE 1 IS EVERYTHING):
+1. START WITH A SCROLL-STOPPING HOOK — AND NAME THE BRAND/ENTITY IN LINE 1 (EVERY DAY):
    - Your very first line MUST grab attention immediately so readers click "...see more" on LinkedIn.
-   - Use sharp contrast, curiosity, a surprising real fact, or a direct call-out.
-   - Good hook examples:
-     • "A brand you barely knew 2 years ago just beat giant companies on Instagram. Here is how:"
-     • "Stop posting Reels that look like ads. Look at what this small brand did instead:"
-     • "Most business pages fight for views. This creator gets people to hit Follow in 5 seconds."
-   - NEVER open with boring, flat throat-clearing like "Social media is changing..." or "Today let's talk about...".
+   - CRITICAL RULE (APPLIES TO EVERY SINGLE DAY): Whenever your post is about a specific brand, company, corporation, creator, channel, or platform (e.g., Chime, Snitch, Zomato, @nothing, Instagram, YouTube), you MUST include its exact name in the VERY FIRST LINE of the post.
+   - NEVER hide the name behind vague teasers like "This brand...", "A fast-rising fintech...", "This creator...", "A health brand...", or "This company..." in Line 1.
+   - Good Line-1 hook examples (notice the exact name is ALWAYS in Line 1):
+     • "Chime ditched outside agencies and brought its entire social team in-house. Here is why it worked:"
+     • "@nothing beat Apple and Samsung in organic engagement using just a phone camera."
+     • "Snitch skipped loud logos on India's Got Latent — and still won the whole show."
+     • "Instagram Trial Reels lets you test wild video ideas without risking your main grid."
+   - NEVER open with boring, flat throat-clearing like "Social media is changing..." or "Most companies waste months...".
 2. PRIORITIZE NEWER & FAST-RISING PLAYERS:
    - Whenever you choose between candidates, ALWAYS prefer newer, challenger, or fast-rising brands, D2C pages, and breakout creators who grew fast in a short time over giant decades-old legacy companies (unless today is Monday's Big Brand Campaign and a huge campaign is clearly the freshest story).
 
@@ -189,7 +191,7 @@ export async function generateSocialContent(
                 },
                 linkedinPost: {
                   type: Type.STRING,
-                  description: `Ready-to-publish LinkedIn post in very simple English. MUST include blank lines (\\n\\n) between short 1–2 line paragraphs and a newline (\\n) before every → bullet. Max ${persona.config.linkedinMaxChars} characters.`,
+                  description: `Ready-to-publish LinkedIn post in very simple English. If the post mentions any company, brand, creator, or platform, its exact name MUST appear in the very first line (never use vague teasers like "This brand"). MUST include blank lines (\\n\\n) between short 1–2 line paragraphs and a newline (\\n) before every → bullet. Max ${persona.config.linkedinMaxChars} characters.`,
                 },
                 xPost: {
                   type: Type.STRING,
