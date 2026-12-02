@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-02T03:59:20.910Z",
+    "dryRun": false,
+    "pillarId": "trending-reels-formats",
+    "pillarLabel": "Trending Reels / Shorts Formats",
+    "trend": {
+      "title": "Are employees retailers’ best brand ambassadors?",
+      "url": "https://www.marketingdive.com/news/retail-employees-brand-ambassadors-gap-davids-bridal/876025/",
+      "source": "marketingdive.com",
+      "angle": "How retail brands like Gap Inc. and David's Bridal use their own employees as organic creators to drive massive engagement on social media."
+    },
+    "content": {
+      "linkedinPost": "Gap Inc. expanded its creator program to retail employees and store staff, generating over 50,000 posts and 300 million views.\n\nWhen your team knows your products best, why pay outside influencers for basic reviews?\n\nHere is how small business pages can test employee-led Reels this week:\n→ Film an honest staff pick instead of a polished product ad\n→ Show behind-the-scenes packing or store prep\n→ Let retail staff explain trending items in 15 seconds\n\nStop relying only on paid ads. Your team has the most authentic voice on camera.\n\nStop trying to look like a corporate giant. Real employee stories build trust faster.",
+      "xPost": "Gap Inc. and David's Bridal turned retail employees into brand creators, driving over 300 million views. Stop running boring ads. Let your actual staff film simple behind-the-scenes Reels and product picks on their phones this week.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Gap%20Inc.%20and%20David's%20Bridal%20turned%20retail%20employees%20into%20brand%20creators%2C%20driving%20over%20300%20million%20views.%20Stop%20running%20boring%20ads.%20Let%20your%20actual%20staff%20film%20simple%20behind-the-scenes%20Reels%20and%20product%20picks%20on%20their%20phones%20this%20week.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-01T22:44:31.165Z",
     "dryRun": false,
     "pillarId": "trending-reels-formats",
