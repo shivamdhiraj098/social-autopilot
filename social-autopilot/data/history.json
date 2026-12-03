@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-03T03:59:22.447Z",
+    "dryRun": false,
+    "pillarId": "non-business-inspo",
+    "pillarLabel": "Steal From Non-Business Content",
+    "trend": {
+      "title": "A YouTube Kids icon is selling out U.S. concert halls",
+      "url": "https://www.tubefilter.com/2026/12/02/like-nastya-sold-out-concerts/",
+      "source": "tubefilter.com",
+      "angle": "How business pages can adapt the viral Like Nastya creator growth format for their own Reels and marketing campaigns."
+    },
+    "content": {
+      "linkedinPost": "Like Nastya proved that turning personal milestones into massive short-form video series builds unmatched audience loyalty.\n\nThis week, the giant YouTube star took over feeds by selling out live concert halls.\n\nNormal internet users love watching real growth journeys instead of polished corporate ads.\n\nHere is how 3 business pages can copy this exact content format today:\n→ Service agency: 'Filming our team shipping 50 client projects in one crazy week'\n→ Local café: 'Behind the scenes of making 500 cups of coffee on a busy Saturday'\n→ SaaS brand: 'Building our new software feature live in front of our users'\n\nStop copying boring competitor ads. Watch what real creators do to keep people hooked.",
+      "xPost": "Like Nastya just sold out major concert halls by turning her journey into a public event. Business pages can copy this by showing real behind-the-scenes milestones instead of corporate ads. Share your daily wins, building moments, and team progress to keep viewers hooked.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Like%20Nastya%20just%20sold%20out%20major%20concert%20halls%20by%20turning%20her%20journey%20into%20a%20public%20event.%20Business%20pages%20can%20copy%20this%20by%20showing%20real%20behind-the-scenes%20milestones%20instead%20of%20corporate%20ads.%20Share%20your%20daily%20wins%2C%20building%20moments%2C%20and%20team%20progress%20to%20keep%20viewers%20hooked.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-03T03:55:31.868Z",
     "dryRun": false,
     "pillarId": "non-business-inspo",
