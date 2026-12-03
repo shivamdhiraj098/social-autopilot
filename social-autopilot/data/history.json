@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-03T03:55:31.868Z",
+    "dryRun": false,
+    "pillarId": "non-business-inspo",
+    "pillarLabel": "Steal From Non-Business Content",
+    "trend": {
+      "title": "Don Julio, DoorDash tap Lil Jon and Big Sean to assist last-minute gift-givers",
+      "url": "https://www.marketingdive.com/news/don-julio-doordash-tap-lil-jon-and-big-sean-to-assist-last-minute-gift-giv/876115/",
+      "source": "marketingdive.com",
+      "angle": "How businesses can adapt the viral DoorDash and celebrity gifting meme format for creative organic Reels."
+    },
+    "content": {
+      "linkedinPost": "DoorDash and Don Julio teamed up with Lil Jon and Big Sean to turn a last-minute holiday gifting problem into a viral video.\n\nMost business pages only copy other business pages. That is why their Reels feel boring.\n\nThis week, this celebrity delivery format took over feeds:\n→ A quick look at a common problem\n→ A funny contrast between normal effort and massive overdelivery\n\nHere is how 3 business pages can copy this exact Reel format today:\n→ Service agency: 'What a basic project update looks like vs. what the client actually gets'\n→ Local cafe: 'How we pack a single cold coffee order vs. a weekend party batch'\n→ SaaS tool: 'Fixing a tiny bug in public vs. rewriting the whole app at 3 AM'\n\nStop copying boring brand ads. Watch what normal people actually share in DMs.",
+      "xPost": "DoorDash paired Lil Jon and Big Sean for a viral gifting ad. Copy this Reel format for your brand today: show a funny contrast between a normal effort and a massive overdelivery. Great for local cafes, agencies, and SaaS pages looking for fresh video ideas.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=DoorDash%20paired%20Lil%20Jon%20and%20Big%20Sean%20for%20a%20viral%20gifting%20ad.%20Copy%20this%20Reel%20format%20for%20your%20brand%20today%3A%20show%20a%20funny%20contrast%20between%20a%20normal%20effort%20and%20a%20massive%20overdelivery.%20Great%20for%20local%20cafes%2C%20agencies%2C%20and%20SaaS%20pages%20looking%20for%20fresh%20video%20ideas.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-02T03:59:20.910Z",
     "dryRun": false,
     "pillarId": "trending-reels-formats",
