@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-05T03:59:41.282Z",
+    "dryRun": false,
+    "pillarId": "organic-growth-positioning",
+    "pillarLabel": "Organic Growth & Online Positioning",
+    "trend": {
+      "title": "TikTok Shop drove more than $1B in early holiday sales in the US",
+      "url": "https://www.socialmediatoday.com/news/tiktok-shop-drove-more-than-1b-in-early-holiday-sales-in-the-us/876379/",
+      "source": "socialmediatoday.com",
+      "angle": "How TikTok Shop drove massive early holiday sales by combining discovery, entertainment, and commerce."
+    },
+    "content": {
+      "linkedinPost": "TikTok Shop drove over $1 billion in early holiday sales by putting products right inside entertaining videos.\n\nHere is why this in-app shopping shift works so well for organic reach:\n→ People buy while they are entertained, not when they are looking at boring ads.\n→ Creators show real products naturally inside normal video formats.\n→ Buying takes two taps without leaving the app.\n\nHere is how small business pages can copy this organic sales approach today:\n→ Make short videos showing your product solving one clear daily problem.\n→ Tag products directly inside your Reels and TikTok posts so viewers can buy instantly.\n→ Partner with creators who already make videos about your niche.\n\nStop sending people to complicated web links. Make your content the storefront.",
+      "xPost": "TikTok Shop drove over $1B in holiday sales by putting products inside entertaining videos. Stop sending people to external web links. Make your content the storefront by tagging products directly in your Reels and short-form videos today.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=TikTok%20Shop%20drove%20over%20%241B%20in%20holiday%20sales%20by%20putting%20products%20inside%20entertaining%20videos.%20Stop%20sending%20people%20to%20external%20web%20links.%20Make%20your%20content%20the%20storefront%20by%20tagging%20products%20directly%20in%20your%20Reels%20and%20short-form%20videos%20today.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-04T03:59:35.600Z",
     "dryRun": false,
     "pillarId": "channel-decode",
