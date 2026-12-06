@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-06T03:59:34.717Z",
+    "dryRun": false,
+    "pillarId": "weekly-social-recap",
+    "pillarLabel": "Weekly Social Media Update",
+    "trend": {
+      "title": "Influencers are changing holiday marketing: What advertisers need to know",
+      "url": "https://www.marketingdive.com/news/influencers-are-changing-holiday-marketing-what-advertisers-need-to-know/876409/",
+      "source": "marketingdive.com",
+      "angle": "A 60-second weekly recap breaking down Unilever's massive creator shift, Rhode's PR lesson, and Instagram's push to TV screens."
+    },
+    "content": {
+      "linkedinPost": "Instagram, Unilever, and Rhode had a massive week in social media:\n\nHere is your 60-second recap of what happened and what actually matters:\n\n1. Unilever scaled to 500,000 creators\nUnilever jumped from working with 20,000 influencers to 500,000 globally in just two years. Big brands no longer put all their budget on one celebrity. They want hundreds of smaller, relatable creators filling the feed.\n\n2. Rhode learned that scripted reviews backfire\nRhode went viral for the wrong reasons after creators shared forced, robotic reactions to a promo cake pop. Audiences spot fake praise right away. Honest reviews will always beat staged hype.\n\n3. Instagram is pushing Reels to TV screens\nInstagram is expanding video onto television screens. Short-form video is no longer just for quick phone scrolls. Clean framing and sharp visuals matter more than ever.\n\nWhat to try on Monday morning:\nStop chasing one expensive influencer. Reach out to 3 micro-creators who already love your product, give them free stock, and let them speak in their own voice without a strict script.",
+      "xPost": "Instagram, Unilever, and Rhode had a big week in social media:\n\n1. Unilever now works with 500k creators over big celebrities.\n2. Rhode proved scripted creator hype backfires.\n3. Instagram is pushing Reels to TV screens.\n\nKeep your brand content honest and unscripted.",
+      "modelUsed": "gemini-3.8-flash"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Instagram%2C%20Unilever%2C%20and%20Rhode%20had%20a%20big%20week%20in%20social%20media%3A%0A%0A1.%20Unilever%20now%20works%20with%20500k%20creators%20over%20big%20celebrities.%0A2.%20Rhode%20proved%20scripted%20creator%20hype%20backfires.%0A3.%20Instagram%20is%20pushing%20Reels%20to%20TV%20screens.%0A%0AKeep%20your%20brand%20content%20honest%20and%20unscripted.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-05T03:59:41.282Z",
     "dryRun": false,
     "pillarId": "organic-growth-positioning",
