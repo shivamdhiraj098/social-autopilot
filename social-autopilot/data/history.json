@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-07T03:59:38.706Z",
+    "dryRun": false,
+    "pillarId": "big-brand-ig-campaign",
+    "pillarLabel": "Big Brand Instagram Campaign",
+    "trend": {
+      "title": "Ulta deepens ties to sports culture as NFL’s first beauty retail partner",
+      "url": "https://www.marketingdive.com/news/ulta-deepens-ties-to-sports-culture-as-nfls-first-beauty-retail-partner/876400/",
+      "source": "marketingdive.com",
+      "angle": "Ulta Beauty partnering with the NFL to blend beauty retail with sports culture and custom social content."
+    },
+    "content": {
+      "linkedinPost": "Ulta just became the official NFL beauty retail partner to tap into sports culture and fan style.\n\nHere is what their new multiyear campaign involves:\n→ Licensing custom beauty products and fan experiences\n→ Teaming up with major stars like Cardi B and SZA for big game moments\n\nHere is why this strategy works so well for social reach:\n→ It meets a massive existing audience where they already spend time.\n→ It goes beyond traditional product ads into lifestyle culture.\n→ It creates natural partnership moments for social media video.\n\nHow small brands can copy this on a budget:\n→ Partner with a local sports team, creator, or niche community event to co-create content.",
+      "xPost": "Ulta just became the NFL's first beauty retail partner to mix sports culture with custom content. Small brands can copy this by partnering with local creators or niche community events to co-create content on a small budget.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Ulta%20just%20became%20the%20NFL's%20first%20beauty%20retail%20partner%20to%20mix%20sports%20culture%20with%20custom%20content.%20Small%20brands%20can%20copy%20this%20by%20partnering%20with%20local%20creators%20or%20niche%20community%20events%20to%20co-create%20content%20on%20a%20small%20budget.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-06T03:59:34.717Z",
     "dryRun": false,
     "pillarId": "weekly-social-recap",
