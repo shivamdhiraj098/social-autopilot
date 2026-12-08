@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-08T03:59:17.403Z",
+    "dryRun": false,
+    "pillarId": "unconventional-brand-growth",
+    "pillarLabel": "Unconventional Brand Growth",
+    "trend": {
+      "title": "Meet the 16 Winners of Buffer Commit, Our First Build Contest",
+      "url": "https://buffer.com/resources/buffer-commit-winners-2026/",
+      "source": "buffer.com",
+      "angle": "How Buffer built an engaged community and viral API contest by looking back at their own startup roots."
+    },
+    "content": {
+      "linkedinPost": "Buffer turned a 16-year-old hacker news thread into a massive viral build contest on their API.\n\nInstead of running boring software ads, they let 559 builders create real tools on their platform in a 17-day window.\n\nHere is why this community growth strategy worked so well:\n→ They celebrated real builders instead of pushing product features\n→ They kept the rules simple to get 154 working projects fast\n→ They connected their brand history directly to their current users\n\nStop running ads that nobody cares about. Build challenges where your users become the creators.",
+      "xPost": "Buffer turned an old startup sprint into a viral API build contest with 559 builders. Stop running boring software ads. Create challenges where your users become the creators.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Buffer%20turned%20an%20old%20startup%20sprint%20into%20a%20viral%20API%20build%20contest%20with%20559%20builders.%20Stop%20running%20boring%20software%20ads.%20Create%20challenges%20where%20your%20users%20become%20the%20creators.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-07T03:59:38.706Z",
     "dryRun": false,
     "pillarId": "big-brand-ig-campaign",
