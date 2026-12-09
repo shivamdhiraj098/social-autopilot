@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-09T19:28:29.531Z",
+    "dryRun": false,
+    "pillarId": "non-business-inspo",
+    "pillarLabel": "Steal From Non-Business Content",
+    "trend": {
+      "title": "What Is 'Talking John Dog' And Does It Have A Virus? The Creepy Viral Memes Explained",
+      "url": "https://knowyourmeme.com/editorials/guides/what-is-talking-john-dog-and-does-it-have-a-virus-the-creepy-viral-memes-explained",
+      "source": "knowyourmeme.com",
+      "angle": "How business pages can adapt the viral Talking John Dog meme format into practical and funny Instagram Reels."
+    },
+    "content": {
+      "linkedinPost": "Talking John Dog is taking over Instagram Reels and TikTok with funny fake warnings about a cursed app.\n\nMost business pages only copy other business pages. That is why their Reels feel boring.\n\nThis viral non-business trend works because people love absurd jokes and dramatic warnings about everyday things.\n\nHere is how 3 different businesses can adapt this exact format for a Reel today:\n→ Café: 'Our new coffee app wants permission to access your bank account and soul'\n→ Agency: 'Why our project management tool asks for access to your sleep schedule'\n→ Personal brand: 'Warning: downloading our free guide might cause sudden business growth'\n\nStop copying boring brand ads. Watch what normal people actually share in DMs.",
+      "xPost": "Talking John Dog is a viral meme taking over Instagram Reels. Stop copying boring business ads and use internet culture. Café: 'Our new coffee app wants permission to access your bank account.' Agency: 'Why our tool asks for your sleep schedule.' Watch what normal people share.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Talking%20John%20Dog%20is%20a%20viral%20meme%20taking%20over%20Instagram%20Reels.%20Stop%20copying%20boring%20business%20ads%20and%20use%20internet%20culture.%20Caf%C3%A9%3A%20'Our%20new%20coffee%20app%20wants%20permission%20to%20access%20your%20bank%20account.'%20Agency%3A%20'Why%20our%20tool%20asks%20for%20your%20sleep%20schedule.'%20Watch%20what%20normal%20people%20share.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-09T03:59:46.923Z",
     "dryRun": false,
     "pillarId": "trending-reels-formats",
