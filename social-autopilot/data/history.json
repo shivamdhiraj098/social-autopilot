@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-09T03:59:46.923Z",
+    "dryRun": false,
+    "pillarId": "trending-reels-formats",
+    "pillarLabel": "Trending Reels / Shorts Formats",
+    "trend": {
+      "title": "Expedia helps ‘Emily in Paris’ tour Europe in whimsical new ads",
+      "url": "https://www.marketingdive.com/news/expedia-helps-emily-in-paris-tour-europe-in-whimsical-new-ads/876656/",
+      "source": "marketingdive.com",
+      "angle": "How Expedia uses pop culture show partnerships to create fun video campaigns."
+    },
+    "content": {
+      "linkedinPost": "Expedia teamed up with Emily in Paris to film short travel videos that look like casual social media clips instead of boring ads.\n\nHere is why this video format works so well right now:\n→ A fast visual hook using a popular show character in the first 2 seconds\n→ Simple phone footage showing real app features while traveling\n→ A funny local narrator closing the clip with a quick punchline\n\nHere is how two business pages can copy this simple format this week:\n→ Fashion brand: Show a character packing the wrong outfit for a city trip\n→ Food delivery app: Show a hungry traveler finding local snacks in a new town\n\nStop making corporate ads that people scroll past in one second. Build your next Reel around a fun pop culture moment instead.",
+      "xPost": "Expedia uses Emily in Paris show clips to make fun travel videos that don't look like ads. Copy this format: start with a popular pop culture hook, show simple phone clips, and end with a quick punchline. Stop making boring brand ads.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Expedia%20uses%20Emily%20in%20Paris%20show%20clips%20to%20make%20fun%20travel%20videos%20that%20don't%20look%20like%20ads.%20Copy%20this%20format%3A%20start%20with%20a%20popular%20pop%20culture%20hook%2C%20show%20simple%20phone%20clips%2C%20and%20end%20with%20a%20quick%20punchline.%20Stop%20making%20boring%20brand%20ads.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-08T03:59:17.403Z",
     "dryRun": false,
     "pillarId": "unconventional-brand-growth",
