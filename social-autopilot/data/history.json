@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-10T19:48:49.767Z",
+    "dryRun": false,
+    "pillarId": "channel-decode",
+    "pillarLabel": "Channel Decode of the Week",
+    "trend": {
+      "title": "Channel Decode: @zeptonow (Fast-Rising Indian Quick-Commerce Brand)",
+      "url": "https://www.instagram.com/zeptonow/",
+      "source": "Top Instagram Channels Roster",
+      "angle": "Zepto grew by treating their Instagram like a personal meme page rather than a corporate billboard."
+    },
+    "content": {
+      "linkedinPost": "@zeptonow grew faster than most brands because they stopped trying to look perfect on Instagram.\n\nMost business pages post boring ads, but Zepto treats their Reels like a personal meme account. They focus on speed, relatable Indian culture, and casual editing that feels native to the feed.\n\nHere is their growth playbook:\n→ The 3-second hook: They use rapid visual jokes or relatable text overlays that immediately capture attention in the scroll.\n→ The content format: They turn everyday quick-commerce struggles into skits that people actually want to share in DMs.\n→ The positioning: They position themselves as a fast, helpful friend rather than a faceless delivery company.\n\nStop trying to make your brand look like a corporate brochure. Start making content that feels like it belongs in your customer's group chat.",
+      "xPost": "@zeptonow grew fast on Instagram by acting like a meme account, not a brand. They use fast hooks, relatable skits, and casual editing to win. Stop making boring ads—start making content that people actually share in their DMs.",
+      "modelUsed": "gemini-3.1-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=%40zeptonow%20grew%20fast%20on%20Instagram%20by%20acting%20like%20a%20meme%20account%2C%20not%20a%20brand.%20They%20use%20fast%20hooks%2C%20relatable%20skits%2C%20and%20casual%20editing%20to%20win.%20Stop%20making%20boring%20ads%E2%80%94start%20making%20content%20that%20people%20actually%20share%20in%20their%20DMs.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-10T03:59:39.215Z",
     "dryRun": false,
     "pillarId": "non-business-inspo",
