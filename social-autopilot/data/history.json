@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-10T03:59:39.215Z",
+    "dryRun": false,
+    "pillarId": "non-business-inspo",
+    "pillarLabel": "Steal From Non-Business Content",
+    "trend": {
+      "title": "Amazon ups bet on creators with multiyear Kai Cenat content, ads deal",
+      "url": "https://www.marketingdive.com/news/amazon-ups-bet-on-creators-with-multiyear-kai-cenat-content-ads-deal/876798/",
+      "source": "marketingdive.com",
+      "angle": "How business pages can adapt Twitch streamer Kai Cenat's viral content deals and livestream formats into engaging short-form videos."
+    },
+    "content": {
+      "linkedinPost": "Amazon just signed Twitch star Kai Cenat to a massive multiyear content deal. That is how platforms bet on real creators over traditional ads.\n\nMost business pages only copy other business pages. That is why their Reels feel boring.\n\nThis week, creator-led livestream clips and rapid collab formats took over feeds because people love high-energy moments.\n\nHere is how 3 business pages can copy this exact format today:\n→ Service agency: 'What happens when a client asks for a website overhaul in two hours'\n→ Local café: 'Trying to make our busiest morning coffee order while blindfolded'\n→ D2C brand: 'Unboxing our worst customer review live on camera and fixing it'\n\nStop copying boring brand ads. Watch what normal internet culture does best.",
+      "xPost": "Amazon just gave Twitch star Kai Cenat a massive multiyear content deal. Stop copying boring brand ads. Watch how top creators build high-energy video formats and steal those ideas for your own business page today.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Amazon%20just%20gave%20Twitch%20star%20Kai%20Cenat%20a%20massive%20multiyear%20content%20deal.%20Stop%20copying%20boring%20brand%20ads.%20Watch%20how%20top%20creators%20build%20high-energy%20video%20formats%20and%20steal%20those%20ideas%20for%20your%20own%20business%20page%20today.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-09T19:28:29.531Z",
     "dryRun": false,
     "pillarId": "non-business-inspo",
