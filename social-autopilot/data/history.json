@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-11T20:58:53.958Z",
+    "dryRun": false,
+    "pillarId": "organic-growth-positioning",
+    "pillarLabel": "Organic Growth & Online Positioning",
+    "trend": {
+      "title": "How to Post to Social Media from ChatGPT — Simple Setup Guide + Prompts",
+      "url": "https://buffer.com/resources/how-to-post-to-social-media-from-chatgpt/",
+      "source": "buffer.com",
+      "angle": "How Buffer's AI integration keeps creators consistent across social channels without tab-switching."
+    },
+    "content": {
+      "linkedinPost": "Buffer just added a direct ChatGPT plugin so you can write and schedule social posts without leaving the chat.\n\nMost creators struggle with consistent posting because tab-switching kills focus and slows down the daily workflow.\n\nHere are 3 ways to use this AI setup for better organic growth:\n→ Connect ChatGPT directly to your Buffer queue to draft updates instantly\n→ Use Buffer Insights inside the chat to spot which past posts drove the most reach\n→ Batch a full week of channel content in minutes instead of staring at a blank screen\n\nConsistency beats complex strategy every single time.",
+      "xPost": "Buffer added a direct ChatGPT plugin to write and schedule posts without leaving the chat. Stop tab-switching and batch your weekly social media content in minutes.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Buffer%20added%20a%20direct%20ChatGPT%20plugin%20to%20write%20and%20schedule%20posts%20without%20leaving%20the%20chat.%20Stop%20tab-switching%20and%20batch%20your%20weekly%20social%20media%20content%20in%20minutes.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-11T03:59:37.737Z",
     "dryRun": false,
     "pillarId": "channel-decode",
