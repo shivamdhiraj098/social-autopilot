@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-11T03:59:37.737Z",
+    "dryRun": false,
+    "pillarId": "channel-decode",
+    "pillarLabel": "Channel Decode of the Week",
+    "trend": {
+      "title": "Channel Decode: @thewholetruthfoods (Fast-Rising Indian D2C Brand)",
+      "url": "https://www.instagram.com/thewholetruthfoods/",
+      "source": "Top Instagram Channels Roster",
+      "angle": "How @thewholetruthfoods built massive organic trust and followers by turning food label myth-busting into a repeatable video series."
+    },
+    "content": {
+      "linkedinPost": "@thewholetruthfoods built massive organic trust by doing what most food brands avoid: reading the back of the label out loud.\n\nThey grew fast on Instagram without running flashy sales ads.\n\nHere is their 3-part growth playbook decoded:\n→ Their hook / first 3 seconds:\nThey hold up a common packaged snack and ask one direct question on screen. For example: \"Does your healthy snack actually contain real food?\" It stops your scroll instantly.\n→ Their repeatable format:\nFounder-led myth busting. The founder talks straight into a phone camera and breaks down hidden sugars and ingredients in plain English, paired with clean carousel posts.\n→ Their positioning:\nMost food pages show fitness models or recipe clips. @thewholetruthfoods positioned the brand as the honest friend who protects your health from confusing marketing.\n\nThe practical lesson for your business page this week:\nFind one common myth in your industry that confuses your customers. Film a simple 30-second video explaining the truth with zero sales pitch.\n\nHonesty builds trust. Trust builds followers.",
+      "xPost": "@thewholetruthfoods won on Instagram with one simple rule: honest myth-busting.\n\nInstead of running pushy ads, they read misleading food labels out loud on camera.\n\nPick one common myth in your industry and explain the truth in a quick video. Trust brings views.",
+      "modelUsed": "gemini-3.8-flash"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=%40thewholetruthfoods%20won%20on%20Instagram%20with%20one%20simple%20rule%3A%20honest%20myth-busting.%0A%0AInstead%20of%20running%20pushy%20ads%2C%20they%20read%20misleading%20food%20labels%20out%20loud%20on%20camera.%0A%0APick%20one%20common%20myth%20in%20your%20industry%20and%20explain%20the%20truth%20in%20a%20quick%20video.%20Trust%20brings%20views.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-10T19:48:49.767Z",
     "dryRun": false,
     "pillarId": "channel-decode",
