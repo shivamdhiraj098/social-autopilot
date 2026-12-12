@@ -1,5 +1,36 @@
 [
   {
+    "timestamp": "2026-12-12T03:59:50.892Z",
+    "dryRun": false,
+    "pillarId": "organic-growth-positioning",
+    "pillarLabel": "Organic Growth & Online Positioning",
+    "trend": {
+      "title": "Introducing Buffer for Mac",
+      "url": "https://buffer.com/resources/introducing-buffer-for-mac/",
+      "source": "buffer.com",
+      "angle": "How Buffer launched its Mac app to streamline content workflow and maintain consistent organic posting."
+    },
+    "content": {
+      "linkedinPost": "Buffer just launched a native Mac app so creators can save content ideas in seconds without opening a browser.\n\nMost business pages struggle with organic growth simply because saving and scheduling ideas is too slow:\n→ Good content ideas get lost in phone notes\n→ Logging into web dashboards feels like friction\n→ Inconsistent posting kills algorithm reach\n\nHere are 3 ways to fix your organic workflow this week:\n→ Drag desktop images straight to your menu bar app to draft posts instantly\n→ Set up quick capture habits so no spontaneous idea ever gets wasted\n→ Batch your scheduling in five-minute blocks instead of hours of planning\n\nSmooth workflows lead to consistent posting and better social media growth.",
+      "xPost": "Buffer just dropped a native Mac app to make scheduling content faster. Stop letting good ideas die in your notes app. Fix your organic workflow by capturing every idea instantly and posting consistently.",
+      "modelUsed": "gemini-3.5-flash-lite"
+    },
+    "publish": {
+      "linkedin": {
+        "platform": "linkedin",
+        "status": "published",
+        "postUrl": "https://www.linkedin.com/feed/",
+        "message": "Sent to Make.com Webhook -> published to LinkedIn."
+      },
+      "x": {
+        "platform": "x",
+        "status": "skipped",
+        "intentUrl": "https://x.com/intent/tweet?text=Buffer%20just%20dropped%20a%20native%20Mac%20app%20to%20make%20scheduling%20content%20faster.%20Stop%20letting%20good%20ideas%20die%20in%20your%20notes%20app.%20Fix%20your%20organic%20workflow%20by%20capturing%20every%20idea%20instantly%20and%20posting%20consistently.",
+        "message": "Skipped via --skip-x flag."
+      }
+    }
+  },
+  {
     "timestamp": "2026-12-11T20:58:53.958Z",
     "dryRun": false,
     "pillarId": "organic-growth-positioning",
